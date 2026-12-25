@@ -1,0 +1,35 @@
+/* Spawner Tweaks additions on top of the shared style.css */
+:root{--bg:#12171a;--faixa:#1b2327;--mut:#b7c4c8;--line:#3d4c53;--ouro:#ffb347;--nav:#0c1012;--xp:#8df04a}
+.card{background:#0d1214}.sec.dark .card{background:#12181b}
+.capa{background:#0c1012 url(assets/wall.png) 50% 0/512px auto;image-rendering:pixelated}
+.capa::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 50% 74%,#ff9a3d66,transparent 70%),linear-gradient(#0c1012e8,#0c101299 55%,#0c1012f2)}
+.capa .wrap{position:relative}.capa h1{text-shadow:0 5px 0 #5a2c08,0 9px 0 #000a}
+.dev{display:inline-block;margin-top:18px;padding:7px 14px;background:#0c1012;border:3px solid var(--ouro);color:var(--ouro);font:400 23px/1 var(--px)}
+:lang(zh) .dev,:lang(ja) .dev,:lang(hi) .dev{font-size:16px;font-weight:700;line-height:1.3}
+.cage{position:relative;width:224px;height:224px;margin:14px auto 26px}.cage img{position:absolute;inset:0;width:100%;height:100%}
+.cage i{position:absolute;width:32px;height:32px;background:url(assets/img/flame.png) 0/100%;image-rendering:pixelated;animation:fl 1.8s infinite steps(8)}
+@keyframes fl{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-70px) scale(.4)}}
+@media(prefers-reduced-motion:reduce){.cage i{animation:none}}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.steps img{width:64px;height:64px;display:block;margin-bottom:12px}
+.ups{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+.up{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:2px solid var(--line)}
+.up .cel{width:56px;height:56px}.up img{width:44px;height:44px}.up b{font:400 25px/1 var(--px)}.up small{display:block;color:var(--mut);font-size:14px;line-height:1.4}.up span{display:block;line-height:1.35}
+.up em{font:400 23px/1.05 var(--px);color:var(--xp);text-align:right;white-space:nowrap}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.tabs .btn.on{background:var(--ouro);color:#2a1500;border-color:#ffe0b0 #8a4d08 #8a4d08 #ffe0b0}
+.shot{max-width:960px;margin:auto;background:url(assets/wall.png) 0/384px auto;image-rendering:pixelated;border:4px solid;border-color:#fff #555 #555 #fff}.shot img{display:block;width:100%;height:auto}
+.com-in{text-align:center}.com-in .lead2{margin-inline:auto}.com-in .br{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:12px}
+.community{background:radial-gradient(ellipse at top,#4a2a0c 0%,var(--faixa) 70%)}
+/* sound board */
+.sbar{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin:0 0 8px}.sbar label{display:flex;gap:10px;align-items:center}.sbar input,.dd input{accent-color:var(--ouro);height:44px;width:180px}
+.board{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.snd{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 30px;gap:12px;align-items:center;min-height:72px;padding:9px 12px;text-align:left;cursor:pointer;color:#fff;background:#6f6f6f;border:2px solid #000;box-shadow:inset 2px 2px 0 #aaa,inset -2px -3px 0 #4a4a4a;text-shadow:1px 1px 0 #333;line-height:1.25;overflow:hidden}
+.snd:hover{background:#7d87c0}.snd img{width:44px;height:44px}.snd small{display:block;font-size:13px;color:#e4e4e4}
+.snd::after{content:"";justify-self:end;border:solid transparent;border-width:11px 0 11px 18px;border-left-color:#fff}
+.snd.on{background:#4f7a2c}.snd.on::after{border:0;width:18px;height:18px;background:#fff}
+.snd i{position:absolute;left:2px;bottom:3px;height:4px;width:calc(100% - 4px);background:var(--ouro);transform:scaleX(0);transform-origin:0 0}
+.dd{margin-top:28px}.ddrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:14px}.dd input{flex:1 1 220px}
+.dd output{font:400 34px/1 var(--px);color:var(--ouro);min-width:7em}.dslots{display:flex;flex-wrap:wrap;gap:0;margin-top:12px}
+.dslots img{width:36px;height:36px;padding:3px;background:var(--cel);border:2px solid;border-color:#373737 #fff #fff #373737}.dslots img:not(.in){filter:opacity(.3)}
+.ups{align-items:start}
+@media(max-width:600px){.up{grid-template-columns:56px minmax(0,1fr)}.up em{grid-column:2;text-align:left}.dev{font-size:20px}}

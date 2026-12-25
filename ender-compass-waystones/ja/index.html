@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ender Compass Waystones：バニラのコンパスで拠点間を移動するMinecraft Mod</title>
+<meta name="description" content="Minecraft Java Mod。バニラのコンパスに最大8か所を保存し、針をたどるかエンダーパールでテレポート。別のディメンションにも移動できます。新アイテムなし。Forge、Fabric、NeoForge対応。">
+<meta property="og:title" content="Ender Compass Waystones: Minecraft mod">
+<meta property="og:description" content="Turn the vanilla Compass into a waystone network. No new items, no new blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/ender-compass-waystones/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/ender-compass-waystones/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/ender-compass-waystones/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/ender-compass-waystones/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">特徴</a><a href="#demo" data-i18n="nav_demo">試す</a><a href="#how" data-i18n="nav_how">準備</a><a href="#rules" data-i18n="nav_rules">コスト</a><a href="#servers" data-i18n="nav_servers">サーバー</a><a href="#versions" data-i18n="nav_versions">バージョン</a><a href="#support" data-i18n="nav_support">応援</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">言語</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>Ender Compass Waystones</h1>
+    <p class="sub" data-i18n="hero_lead">コンパスが場所を覚えます。最大8か所を保存し、針をたどるか、エンダーパールでテレポート。別のディメンションにも行けます。</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">ブラウザで試す</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">クリエイターを応援</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></p>
+    <canvas id="heroCompass" class="big-compass" width="16" height="16" aria-hidden="true"></canvas>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>8</dt><dd data-i18n="stat_dest">コンパスごとの保存数</dd></div>
+  <div><dt>0</dt><dd data-i18n="stat_items">新しいアイテム・ブロック</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">Minecraftバージョン</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/banner_purple.png" alt=""></div><h3 data-i18n="f1_t">名前は自由</h3><p data-i18n="f1_d">ロードストーンと名前付きの旗で行き先になります。一覧には旗の名前と色が出ます。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="featCompass" width="16" height="16"></canvas></div><h3 data-i18n="f2_t">針をたどる</h3><p data-i18n="f2_d">「移動」を押すと、選んだ場所を針が指します。何も消費しません。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/ender_pearl.png" alt=""></div><h3 data-i18n="f3_t">テレポートも</h3><p data-i18n="f3_d">エンダーパール1個と、3秒間の静止で到着します。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/chorus_fruit.png" alt=""></div><h3 data-i18n="f4_t">ディメンションを越えて</h3><p data-i18n="f4_d">コーラスフルーツ8個を足すと、オーバーワールド、ネザー、エンドを行き来できます。</p></article>
+  </div>
+</section>
+
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">試してみる</h2>
+    <p class="lead2" data-i18n="demo_lead">地図をクリックして歩きます。「移動」で針を確認、「テレポート」ならじっと待ちましょう。</p>
+    <div class="play">
+      <div class="map"><canvas id="map" width="320" height="240" aria-label="Map"></canvas><div class="where" id="where"></div><canvas class="hand" id="hand" width="16" height="16"></canvas></div>
+      <div class="screen">
+        <div class="hd"><b>Ender Compass</b><div class="act" id="act"></div><div class="dur" id="dur"></div></div>
+        <div class="stock" id="stock"></div>
+        <div id="rows"></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="tools"><button class="mc" id="refill" type="button" data-i18n="d_refill">補充</button><button class="mc" id="hurt" type="button" data-i18n="d_hurt">ダメージを受ける</button></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="demo_note">簡易プレビューです。コストと時間は実際のModと同じ。ゲーム内ではコンパスを右クリックすると開きます。</p>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="how_t">4ステップで準備完了</h2>
+    <ol class="steps">
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""></div><h3><span class="n">1</span><span data-i18n="s1_t">ブロックを置く</span></h3><p data-i18n="s1_d">ロードストーンを使います。ネザーではチャージ済みのリスポーンアンカーも使えます。</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img src="../assets/img/banner_purple.png" alt=""><span class="tag" data-i18n="p_home">拠点</span></div><h3><span class="n">2</span><span data-i18n="s2_t">旗に名前を付ける</span></h3><p data-i18n="s2_d">金床で旗に名前を付け、2ブロック以内に置きます。</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img class="small" src="../assets/img/compass.png" alt=""></div><h3><span class="n">3</span><span data-i18n="s3_t">場所を保存</span></h3><p data-i18n="s3_d">スニークしながらコンパスでブロックを右クリック。新しい場所ごとに経験値1〜4レベルと耐久値1を使います。</p></li>
+      <li class="card"><div class="scene dark"><img class="small" src="../assets/img/ender_pearl.png" alt=""><img class="small" src="../assets/img/chorus_fruit.png" alt=""><img class="small" src="../assets/img/recovery_compass.png" alt=""></div><h3><span class="n">4</span><span data-i18n="s4_t">燃料を入れる</span></h3><p data-i18n="s4_d">スニークしながら、ブロック以外に向けて右クリック。エンダーパール16個、コーラスフルーツ64個、リカバリーコンパス1個が入ります。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="rules_t">テレポートのコスト</h2>
+    <div class="card scroll" style="margin-top:18px"><table class="stack rules" id="rulesT"></table></div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="g_t">知っておくと便利</h3><ul class="list"><li data-i18n="g1">ダメージを受けるか2ブロックより多く動くと中止されます。何も消費しません。</li><li data-i18n="g2">ブロック近くの安全な場所に着き、ハート2.5個分の落下ダメージを受けます。</li><li data-i18n="g3">リスポーンアンカーは移動ごとにチャージを1つ失います。</li><li data-i18n="g4">プレイヤーがブロックを壊すと信号は失われます。同じ場所に置き直しても、再保存が必要です。</li><li data-i18n="g5">旗を変えたら、同じブロックをもう一度保存すれば無料で更新できます。</li><li data-i18n="g6">Modを入れると、コンパスは耐久値128になり、スタックできなくなります。</li></ul></div>
+      <div class="card death"><img src="../assets/img/recovery_compass.png" alt=""><div><h3 data-i18n="death_t">死んだ場所へ戻る</h3><p data-i18n="death_d">燃料画面にリカバリーコンパスを入れると、「最後の死亡」が一覧の先頭に出ます。針をたどるかテレポート。到着すると自動で消えます。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="srv_t">サーバー向け</h2>
+    <p class="lead2" data-i18n="srv_d">サーバーと全クライアントに導入してください。テレポート前にサーバーがコスト、ブロック、到着地点を確認します。</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_file">設定はワールドのserverconfigフォルダーにあります。ForgeとNeoForgeはendercompass-server.toml、Fabricは.propertiesファイルです。</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">バージョンとローダー</h2>
+    <p class="lead2" data-i18n="ver_d">FabricではFabric APIも必要です。ForgeとNeoForgeは追加Mod不要です。</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></p>
+    <h2 data-i18n="com_title">コミュニティと歩む個人制作</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soulは、MinecraftのModを作る個人制作者です。支えはコミュニティのみなさんです。応援が大きな力になります。</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">Patreonで応援する</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord:近日公開</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soulの全Mod</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">ブラジル人の The Steel Soul が、世界中のプレイヤーのために制作。</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">クリエイターを応援</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soulの全Mod</a></div>
+    <small><span data-i18n="footer_disc">Minecraft の公式製品ではありません。Mojang および Microsoft の承認を受けておらず、両社とは関係ありません。</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='ja';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

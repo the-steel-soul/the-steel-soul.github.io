@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ender Compass Waystones：用原版指南针传送的 Minecraft 模组</title>
+<meta name="description" content="Minecraft Java 模组：在原版指南针中保存最多 8 个地点，跟随指针或用末影珍珠传送，还能跨维度。没有新物品。支持 Forge、Fabric 和 NeoForge。">
+<meta property="og:title" content="Ender Compass Waystones: Minecraft mod">
+<meta property="og:description" content="Turn the vanilla Compass into a waystone network. No new items, no new blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/ender-compass-waystones/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/ender-compass-waystones/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/ender-compass-waystones/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/ender-compass-waystones/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">功能</a><a href="#demo" data-i18n="nav_demo">试玩</a><a href="#how" data-i18n="nav_how">设置</a><a href="#rules" data-i18n="nav_rules">消耗</a><a href="#servers" data-i18n="nav_servers">服务器</a><a href="#versions" data-i18n="nav_versions">版本</a><a href="#support" data-i18n="nav_support">支持</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">语言</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>Ender Compass Waystones</h1>
+    <p class="sub" data-i18n="hero_lead">指南针现在能记住地点。最多保存 8 个，跟着指针走，或用一颗末影珍珠传送过去，跨维度也可以。</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">在浏览器中试玩</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">支持作者</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <canvas id="heroCompass" class="big-compass" width="16" height="16" aria-hidden="true"></canvas>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>8</dt><dd data-i18n="stat_dest">每个指南针的地点数</dd></div>
+  <div><dt>0</dt><dd data-i18n="stat_items">新物品或方块</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">Minecraft 版本</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/banner_purple.png" alt=""></div><h3 data-i18n="f1_t">由你命名</h3><p data-i18n="f1_d">磁石加一面命名的旗帜就是一个目的地。列表会显示旗帜的名称和颜色。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="featCompass" width="16" height="16"></canvas></div><h3 data-i18n="f2_t">跟随指针</h3><p data-i18n="f2_d">点击“前往”，指针就会指向所选地点，不消耗任何东西。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/ender_pearl.png" alt=""></div><h3 data-i18n="f3_t">或者传送</h3><p data-i18n="f3_d">一颗末影珍珠，原地停留三秒即可到达。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/chorus_fruit.png" alt=""></div><h3 data-i18n="f4_t">跨越维度</h3><p data-i18n="f4_d">再加 8 个紫颂果，就能往返主世界、下界和末地。</p></article>
+  </div>
+</section>
+
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">试一试</h2>
+    <p class="lead2" data-i18n="demo_lead">点击地图行走。点“前往”看指针转动，或点“传送”并站着不动。</p>
+    <div class="play">
+      <div class="map"><canvas id="map" width="320" height="240" aria-label="Map"></canvas><div class="where" id="where"></div><canvas class="hand" id="hand" width="16" height="16"></canvas></div>
+      <div class="screen">
+        <div class="hd"><b>Ender Compass</b><div class="act" id="act"></div><div class="dur" id="dur"></div></div>
+        <div class="stock" id="stock"></div>
+        <div id="rows"></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="tools"><button class="mc" id="refill" type="button" data-i18n="d_refill">补充</button><button class="mc" id="hurt" type="button" data-i18n="d_hurt">受到伤害</button></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="demo_note">简化预览，消耗与时间与模组一致。在游戏中，手持指南针右键即可打开此界面。</p>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="how_t">四步完成设置</h2>
+    <ol class="steps">
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""></div><h3><span class="n">1</span><span data-i18n="s1_t">放置方块</span></h3><p data-i18n="s1_d">使用磁石。在下界，已充能的重生锚也可以。</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img src="../assets/img/banner_purple.png" alt=""><span class="tag" data-i18n="p_home">家</span></div><h3><span class="n">2</span><span data-i18n="s2_t">给旗帜命名</span></h3><p data-i18n="s2_d">在铁砧上为旗帜改名，并放在 2 格以内。</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img class="small" src="../assets/img/compass.png" alt=""></div><h3><span class="n">3</span><span data-i18n="s3_t">保存地点</span></h3><p data-i18n="s3_d">潜行并手持指南针右键点击该方块。每个新地点消耗 1 到 4 级经验和 1 点耐久。</p></li>
+      <li class="card"><div class="scene dark"><img class="small" src="../assets/img/ender_pearl.png" alt=""><img class="small" src="../assets/img/chorus_fruit.png" alt=""><img class="small" src="../assets/img/recovery_compass.png" alt=""></div><h3><span class="n">4</span><span data-i18n="s4_t">为指南针补给</span></h3><p data-i18n="s4_d">潜行并对着空气右键。可存放 16 颗末影珍珠、64 个紫颂果和一个追溯指针。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="rules_t">传送的消耗</h2>
+    <div class="card scroll" style="margin-top:18px"><table class="stack rules" id="rulesT"></table></div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="g_t">须知</h3><ul class="list"><li data-i18n="g1">受到伤害或移动超过 2 格会取消传送，不会消耗任何东西。</li><li data-i18n="g2">你会落在方块附近的安全位置，并受到 2.5 颗心的摔落伤害。</li><li data-i18n="g3">每次传送到重生锚会消耗它的一层充能。</li><li data-i18n="g4">方块被玩家破坏后信号就会丢失。原处放置新方块也需要重新保存。</li><li data-i18n="g5">换了旗帜？再次保存同一方块即可免费更新。</li><li data-i18n="g6">安装模组后，指南针有 128 点耐久，且不能再堆叠。</li></ul></div>
+      <div class="card death"><img src="../assets/img/recovery_compass.png" alt=""><div><h3 data-i18n="death_t">回到死亡地点</h3><p data-i18n="death_d">在燃料界面放入追溯指针，“上次死亡”就会出现在列表顶部。跟随指针或直接传送，到达后会自动清除。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="srv_t">服务器</h2>
+    <p class="lead2" data-i18n="srv_d">服务器和所有客户端都要安装。每次传送前，服务器会检查消耗、方块和落点。</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_file">配置位于世界的 serverconfig 文件夹：Forge 和 NeoForge 为 endercompass-server.toml，Fabric 为 .properties 文件。</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">版本与加载器</h2>
+    <p class="lead2" data-i18n="ver_d">Fabric 版还需安装 Fabric API。Forge 和 NeoForge 无需其他依赖。</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <h2 data-i18n="com_title">独立作者，与社区同行</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soul 是一位独立的 Minecraft 模组作者。我们依靠社区，你的每一份支持都意义重大。</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">在 Patreon 上支持</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord：即将开放</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul 的全部模组</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">由巴西人 The Steel Soul 为全世界的玩家制作。</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">支持作者</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul 的全部模组</a></div>
+    <small><span data-i18n="footer_disc">非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也与其无关。</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='zh';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

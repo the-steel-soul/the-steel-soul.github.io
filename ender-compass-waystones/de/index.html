@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ender Compass Waystones: Reisepunkte im Minecraft-Kompass</title>
+<meta name="description" content="Minecraft-Java-Mod: Speichere bis zu 8 Orte im normalen Kompass, folge der Nadel oder teleportiere dich mit Enderperlen, auch zwischen Dimensionen. Keine neuen Gegenstände. Forge, Fabric und NeoForge.">
+<meta property="og:title" content="Ender Compass Waystones: Minecraft mod">
+<meta property="og:description" content="Turn the vanilla Compass into a waystone network. No new items, no new blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/ender-compass-waystones/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/ender-compass-waystones/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/ender-compass-waystones/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/ender-compass-waystones/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">Funktionen</a><a href="#demo" data-i18n="nav_demo">Ausprobieren</a><a href="#how" data-i18n="nav_how">Einrichten</a><a href="#rules" data-i18n="nav_rules">Kosten</a><a href="#servers" data-i18n="nav_servers">Server</a><a href="#versions" data-i18n="nav_versions">Versionen</a><a href="#support" data-i18n="nav_support">Unterstützen</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Von einem Brasilianer gemacht</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">Sprache</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>Ender Compass Waystones</h1>
+    <p class="sub" data-i18n="hero_lead">Dein Kompass merkt sich jetzt Orte. Speichere bis zu 8, folge der Nadel oder teleportiere dich mit einer Enderperle. Auch in andere Dimensionen.</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Auf CurseForge herunterladen</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">Im Browser ausprobieren</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">Unterstützen</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Von einem Brasilianer gemacht</span></p>
+    <canvas id="heroCompass" class="big-compass" width="16" height="16" aria-hidden="true"></canvas>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>8</dt><dd data-i18n="stat_dest">Orte pro Kompass</dd></div>
+  <div><dt>0</dt><dd data-i18n="stat_items">neue Gegenstände oder Blöcke</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">Minecraft-Versionen</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/banner_purple.png" alt=""></div><h3 data-i18n="f1_t">Von dir benannt</h3><p data-i18n="f1_d">Ein Leitstein und ein benanntes Banner ergeben ein Ziel. Die Liste zeigt Name und Farbe des Banners.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="featCompass" width="16" height="16"></canvas></div><h3 data-i18n="f2_t">Folge der Nadel</h3><p data-i18n="f2_d">Drück auf Los, und die Nadel zeigt zum gewählten Ort. Das kostet nichts.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/ender_pearl.png" alt=""></div><h3 data-i18n="f3_t">Oder teleportiere dich</h3><p data-i18n="f3_d">Eine Enderperle und drei Sekunden Stillstand bringen dich hin.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/chorus_fruit.png" alt=""></div><h3 data-i18n="f4_t">Zwischen Dimensionen</h3><p data-i18n="f4_d">Mit 8 Chorusfrüchten dazu reist du zwischen Oberwelt, Nether und Ende.</p></article>
+  </div>
+</section>
+
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">Probier es aus</h2>
+    <p class="lead2" data-i18n="demo_lead">Klick auf die Karte, um zu gehen. Drück Los und beobachte die Nadel, oder drück Teleportieren und bleib stehen.</p>
+    <div class="play">
+      <div class="map"><canvas id="map" width="320" height="240" aria-label="Map"></canvas><div class="where" id="where"></div><canvas class="hand" id="hand" width="16" height="16"></canvas></div>
+      <div class="screen">
+        <div class="hd"><b>Ender Compass</b><div class="act" id="act"></div><div class="dur" id="dur"></div></div>
+        <div class="stock" id="stock"></div>
+        <div id="rows"></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="tools"><button class="mc" id="refill" type="button" data-i18n="d_refill">Auffüllen</button><button class="mc" id="hurt" type="button" data-i18n="d_hurt">Schaden nehmen</button></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="demo_note">Vereinfachte Vorschau mit den echten Kosten und Zeiten der Mod. Im Spiel öffnest du sie mit Rechtsklick auf den Kompass.</p>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="how_t">In vier Schritten eingerichtet</h2>
+    <ol class="steps">
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""></div><h3><span class="n">1</span><span data-i18n="s1_t">Block platzieren</span></h3><p data-i18n="s1_d">Nimm einen Leitstein. Im Nether geht auch ein geladener Seelenanker.</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img src="../assets/img/banner_purple.png" alt=""><span class="tag" data-i18n="p_home">Zuhause</span></div><h3><span class="n">2</span><span data-i18n="s2_t">Banner benennen</span></h3><p data-i18n="s2_d">Benenne ein Banner am Amboss um und stell es höchstens 2 Blöcke entfernt auf.</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img class="small" src="../assets/img/compass.png" alt=""></div><h3><span class="n">3</span><span data-i18n="s3_t">Ort speichern</span></h3><p data-i18n="s3_d">Schleiche und klicke mit dem Kompass rechts auf den Block. Jeder neue Ort kostet 1 bis 4 Erfahrungsstufen und 1 Haltbarkeit.</p></li>
+      <li class="card"><div class="scene dark"><img class="small" src="../assets/img/ender_pearl.png" alt=""><img class="small" src="../assets/img/chorus_fruit.png" alt=""><img class="small" src="../assets/img/recovery_compass.png" alt=""></div><h3><span class="n">4</span><span data-i18n="s4_t">Kompass befüllen</span></h3><p data-i18n="s4_d">Schleiche und klicke rechts, ohne auf einen Block zu zielen. Es passen 16 Enderperlen, 64 Chorusfrüchte und ein Bergungskompass hinein.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="rules_t">Was ein Teleport kostet</h2>
+    <div class="card scroll" style="margin-top:18px"><table class="stack rules" id="rulesT"></table></div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="g_t">Gut zu wissen</h3><ul class="list"><li data-i18n="g1">Schaden oder mehr als 2 Blöcke Bewegung brechen den Teleport ab. Nichts wird verbraucht.</li><li data-i18n="g2">Du landest an einer sicheren Stelle nahe dem Block und erleidest 2,5 Herzen Fallschaden.</li><li data-i18n="g3">Ein Seelenanker verliert pro Reise eine Ladung.</li><li data-i18n="g4">Baut ein Spieler den Block ab, geht das Signal verloren. Ein neuer Block dort muss neu gespeichert werden.</li><li data-i18n="g5">Banner geändert? Speichere denselben Block noch einmal, das ist kostenlos.</li><li data-i18n="g6">Mit der Mod hat der Kompass 128 Haltbarkeit und ist nicht mehr stapelbar.</li></ul></div>
+      <div class="card death"><img src="../assets/img/recovery_compass.png" alt=""><div><h3 data-i18n="death_t">Zurück zum Todesort</h3><p data-i18n="death_d">Leg einen Bergungskompass in den Treibstoff-Bildschirm, und Letzter Tod steht oben in der Liste. Folge der Nadel oder teleportiere dich. Bei der Ankunft verschwindet der Eintrag.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="srv_t">Für Server</h2>
+    <p class="lead2" data-i18n="srv_d">Installiere die Mod auf dem Server und bei allen Spielern. Vor jedem Teleport prüft der Server Kosten, Block und Landeplatz.</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_file">Die Einstellungen liegen im Ordner serverconfig der Welt: endercompass-server.toml bei Forge und NeoForge, eine .properties-Datei bei Fabric.</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">Versionen und Loader</h2>
+    <p class="lead2" data-i18n="ver_d">Für Fabric brauchst du zusätzlich die Fabric API. Forge und NeoForge brauchen nichts weiter.</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Auf CurseForge herunterladen</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Von einem Brasilianer gemacht</span></p>
+    <h2 data-i18n="com_title">Ein unabhängiger Entwickler, mit der Community</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soul entwickelt unabhängig Minecraft-Mods. Wir zählen auf die Community, und deine Unterstützung macht den Unterschied.</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">Auf Patreon unterstützen</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord: kommt bald</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">Alle Mods von The Steel Soul</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">Von einem Brasilianer, The Steel Soul, für Spieler auf der ganzen Welt.</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Auf CurseForge herunterladen</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">Unterstützen</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">Alle Mods von The Steel Soul</a></div>
+    <small><span data-i18n="footer_disc">Kein offizielles Minecraft-Produkt. Nicht von Mojang oder Microsoft genehmigt oder mit ihnen verbunden.</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='de';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

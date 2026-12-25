@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ender Compass Waystones: Minecraft के दिक्सूचक में वेस्टोन</title>
+<meta name="description" content="Minecraft Java मॉड: दिक्सूचक में 8 जगहें सहेजें, सुई के पीछे चलें या एन्डर मोती से टेलीपोर्ट करें, दूसरे आयामों में भी। कोई नया आइटम नहीं। Forge, Fabric और NeoForge।">
+<meta property="og:title" content="Ender Compass Waystones: Minecraft mod">
+<meta property="og:description" content="Turn the vanilla Compass into a waystone network. No new items, no new blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/ender-compass-waystones/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/ender-compass-waystones/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/ender-compass-waystones/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/ender-compass-waystones/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/ender-compass-waystones/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/ender-compass-waystones/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/ender-compass-waystones/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/ender-compass-waystones/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features">खूबियाँ</a><a href="#demo" data-i18n="nav_demo">आज़माएँ</a><a href="#how" data-i18n="nav_how">सेटअप</a><a href="#rules" data-i18n="nav_rules">लागत</a><a href="#servers" data-i18n="nav_servers">सर्वर</a><a href="#versions" data-i18n="nav_versions">वर्ज़न</a><a href="#support" data-i18n="nav_support">सहयोग</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई ने बनाया</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">भाषा</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>Ender Compass Waystones</h1>
+    <p class="sub" data-i18n="hero_lead">अब आपका दिक्सूचक जगहें याद रखता है। 8 तक सहेजें, सुई के पीछे चलें, या एन्डर मोती से टेलीपोर्ट करें। दूसरे आयामों में भी।</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge से डाउनलोड करें</a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo">ब्राउज़र में आज़माएँ</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">क्रिएटर का साथ दें</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई ने बनाया</span></p>
+    <canvas id="heroCompass" class="big-compass" width="16" height="16" aria-hidden="true"></canvas>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>8</dt><dd data-i18n="stat_dest">जगहें हर दिक्सूचक में</dd></div>
+  <div><dt>0</dt><dd data-i18n="stat_items">नए आइटम या ब्लॉक</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">Minecraft वर्ज़न</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/banner_purple.png" alt=""></div><h3 data-i18n="f1_t">नाम आपका</h3><p data-i18n="f1_d">चुंबक पत्थर और नाम वाला झंडा मिलकर मंज़िल बनाते हैं। सूची में झंडे का नाम और रंग दिखता है।</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="featCompass" width="16" height="16"></canvas></div><h3 data-i18n="f2_t">सुई के पीछे चलें</h3><p data-i18n="f2_d">“जाएँ” दबाएँ और सुई चुनी हुई जगह दिखाएगी। कुछ खर्च नहीं होता।</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/ender_pearl.png" alt=""></div><h3 data-i18n="f3_t">या टेलीपोर्ट करें</h3><p data-i18n="f3_d">एक एन्डर मोती और तीन सेकंड स्थिर रहना, और आप वहाँ पहुँच जाते हैं।</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/chorus_fruit.png" alt=""></div><h3 data-i18n="f4_t">आयामों के बीच</h3><p data-i18n="f4_d">8 कोरस फल और डालें, और ओवरवर्ल्ड, नेदर तथा एंड के बीच यात्रा करें।</p></article>
+  </div>
+</section>
+
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t">आज़माएँ</h2>
+    <p class="lead2" data-i18n="demo_lead">चलने के लिए नक्शे पर क्लिक करें। “जाएँ” दबाकर सुई देखें, या “टेलीपोर्ट” दबाकर स्थिर रहें।</p>
+    <div class="play">
+      <div class="map"><canvas id="map" width="320" height="240" aria-label="Map"></canvas><div class="where" id="where"></div><canvas class="hand" id="hand" width="16" height="16"></canvas></div>
+      <div class="screen">
+        <div class="hd"><b>Ender Compass</b><div class="act" id="act"></div><div class="dur" id="dur"></div></div>
+        <div class="stock" id="stock"></div>
+        <div id="rows"></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="tools"><button class="mc" id="refill" type="button" data-i18n="d_refill">फिर भरें</button><button class="mc" id="hurt" type="button" data-i18n="d_hurt">चोट खाएँ</button></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="demo_note">यह सरल झलक है, लागत और समय मॉड जैसे ही हैं। गेम में यह स्क्रीन दिक्सूचक पर राइट-क्लिक से खुलती है।</p>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="how_t">चार कदमों में तैयार</h2>
+    <ol class="steps">
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""></div><h3><span class="n">1</span><span data-i18n="s1_t">ब्लॉक रखें</span></h3><p data-i18n="s1_d">चुंबक पत्थर रखें। नेदर में चार्ज किया हुआ पुनर्जन्म का स्थिरक भी चलता है।</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img src="../assets/img/banner_purple.png" alt=""><span class="tag" data-i18n="p_home">घर</span></div><h3><span class="n">2</span><span data-i18n="s2_t">झंडे को नाम दें</span></h3><p data-i18n="s2_d">निहाई पर झंडे का नाम बदलें और उसे 2 ब्लॉक के भीतर रखें।</p></li>
+      <li class="card"><div class="scene"><img src="../assets/img/lodestone_side.png" alt=""><img class="small" src="../assets/img/compass.png" alt=""></div><h3><span class="n">3</span><span data-i18n="s3_t">जगह सहेजें</span></h3><p data-i18n="s3_d">झुककर दिक्सूचक से ब्लॉक पर राइट-क्लिक करें। हर नई जगह पर 1 से 4 अनुभव स्तर और 1 टिकाऊपन लगता है।</p></li>
+      <li class="card"><div class="scene dark"><img class="small" src="../assets/img/ender_pearl.png" alt=""><img class="small" src="../assets/img/chorus_fruit.png" alt=""><img class="small" src="../assets/img/recovery_compass.png" alt=""></div><h3><span class="n">4</span><span data-i18n="s4_t">दिक्सूचक भरें</span></h3><p data-i18n="s4_d">झुककर खाली जगह की ओर राइट-क्लिक करें। इसमें 16 एन्डर मोती, 64 कोरस फल और एक रिकवरी कम्पास आते हैं।</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="rules_t">टेलीपोर्ट की लागत</h2>
+    <div class="card scroll" style="margin-top:18px"><table class="stack rules" id="rulesT"></table></div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="g_t">काम की बातें</h3><ul class="list"><li data-i18n="g1">चोट लगने या 2 ब्लॉक से ज़्यादा हिलने पर टेलीपोर्ट रद्द हो जाता है। कुछ खर्च नहीं होता।</li><li data-i18n="g2">आप ब्लॉक के पास सुरक्षित जगह पर उतरते हैं और 2.5 दिल की गिरने की चोट लगती है।</li><li data-i18n="g3">पुनर्जन्म का स्थिरक हर यात्रा पर एक चार्ज खोता है।</li><li data-i18n="g4">खिलाड़ी ब्लॉक तोड़ दे तो सिग्नल चला जाता है। वहाँ नया ब्लॉक रखने पर उसे फिर से सहेजना होगा।</li><li data-i18n="g5">झंडा बदला? उसी ब्लॉक को फिर सहेजें, अपडेट मुफ़्त है।</li><li data-i18n="g6">मॉड के साथ दिक्सूचक का टिकाऊपन 128 होता है और वह ढेर में नहीं रखा जा सकता।</li></ul></div>
+      <div class="card death"><img src="../assets/img/recovery_compass.png" alt=""><div><h3 data-i18n="death_t">जहाँ मरे थे, वहाँ वापस</h3><p data-i18n="death_d">ईंधन स्क्रीन में रिकवरी कम्पास रखें, और “आखिरी मौत” सूची में सबसे ऊपर आ जाएगी। सुई के पीछे चलें या टेलीपोर्ट करें। पहुँचते ही वह हट जाती है।</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="srv_t">सर्वर के लिए</h2>
+    <p class="lead2" data-i18n="srv_d">इसे सर्वर और हर खिलाड़ी के यहाँ इंस्टॉल करें। हर टेलीपोर्ट से पहले सर्वर लागत, ब्लॉक और उतरने की जगह जाँचता है।</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_file">सेटिंग दुनिया के serverconfig फ़ोल्डर में हैं: Forge और NeoForge पर endercompass-server.toml, Fabric पर .properties फ़ाइल।</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">वर्ज़न और लोडर</h2>
+    <p class="lead2" data-i18n="ver_d">Fabric पर Fabric API भी इंस्टॉल करें। Forge और NeoForge को और कुछ नहीं चाहिए।</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge से डाउनलोड करें</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">एक ब्राज़ीलियाई ने बनाया</span></p>
+    <h2 data-i18n="com_title">समुदाय के साथ एक स्वतंत्र निर्माता</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soul एक स्वतंत्र Minecraft मॉड निर्माता है। हमें समुदाय का भरोसा है, और आपका साथ बहुत मायने रखता है।</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">Patreon पर साथ दें</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord: जल्द आ रहा है</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul के सभी मॉड</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">एक ब्राज़ीलियाई, The Steel Soul, द्वारा दुनिया भर के खिलाड़ियों के लिए बनाया गया।</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge से डाउनलोड करें</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">क्रिएटर का साथ दें</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul के सभी मॉड</a></div>
+    <small><span data-i18n="footer_disc">यह Minecraft का आधिकारिक उत्पाद नहीं है। Mojang या Microsoft द्वारा स्वीकृत नहीं और उनसे जुड़ा नहीं।</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='hi';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

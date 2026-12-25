@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ender Compass Waystones</title>
+<meta name="description" content="">
+<meta property="og:title" content="Ender Compass Waystones: Minecraft mod">
+<meta property="og:description" content="Turn the vanilla Compass into a waystone network. No new items, no new blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/ender-compass-waystones/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/ender-compass-waystones/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/ender-compass-waystones/">
+<!--HREFLANG-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#features" data-i18n="nav_features"></a><a href="#demo" data-i18n="nav_demo"></a><a href="#how" data-i18n="nav_how"></a><a href="#rules" data-i18n="nav_rules"></a><a href="#servers" data-i18n="nav_servers"></a><a href="#versions" data-i18n="nav_versions"></a><a href="#support" data-i18n="nav_support"></a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></span>
+    <label class="lang"><span class="sr" data-i18n="lang"></span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>Ender Compass Waystones</h1>
+    <p class="sub" data-i18n="hero_lead"></p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a>
+      <a class="btn alt" href="#demo" data-i18n="cta_demo"></a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn"></a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></p>
+    <canvas id="heroCompass" class="big-compass" width="16" height="16" aria-hidden="true"></canvas>
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>8</dt><dd data-i18n="stat_dest"></dd></div>
+  <div><dt>0</dt><dd data-i18n="stat_items"></dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver"></dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/banner_purple.png" alt=""></div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><canvas id="featCompass" width="16" height="16"></canvas></div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/ender_pearl.png" alt=""></div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/chorus_fruit.png" alt=""></div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></article>
+  </div>
+</section>
+
+<section id="demo" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="demo_t"></h2>
+    <p class="lead2" data-i18n="demo_lead"></p>
+    <div class="play">
+      <div class="map"><canvas id="map" width="320" height="240" aria-label="Map"></canvas><div class="where" id="where"></div><canvas class="hand" id="hand" width="16" height="16"></canvas></div>
+      <div class="screen">
+        <div class="hd"><b>Ender Compass</b><div class="act" id="act"></div><div class="dur" id="dur"></div></div>
+        <div class="stock" id="stock"></div>
+        <div id="rows"></div>
+        <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+        <div class="msg" id="msg" role="status"></div>
+        <div class="tools"><button class="mc" id="refill" type="button" data-i18n="d_refill"></button><button class="mc" id="hurt" type="button" data-i18n="d_hurt"></button></div>
+      </div>
+    </div>
+    <p class="note" data-i18n="demo_note"></p>
+  </div>
+</section>
+
+<section id="how" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="how_t"></h2>
+    <ol class="steps">
+      <li class="card"><div class="scene"><img src="assets/img/lodestone_side.png" alt=""></div><h3><span class="n">1</span><span data-i18n="s1_t"></span></h3><p data-i18n="s1_d"></p></li>
+      <li class="card"><div class="scene"><img src="assets/img/lodestone_side.png" alt=""><img src="assets/img/banner_purple.png" alt=""><span class="tag" data-i18n="p_home"></span></div><h3><span class="n">2</span><span data-i18n="s2_t"></span></h3><p data-i18n="s2_d"></p></li>
+      <li class="card"><div class="scene"><img src="assets/img/lodestone_side.png" alt=""><img class="small" src="assets/img/compass.png" alt=""></div><h3><span class="n">3</span><span data-i18n="s3_t"></span></h3><p data-i18n="s3_d"></p></li>
+      <li class="card"><div class="scene dark"><img class="small" src="assets/img/ender_pearl.png" alt=""><img class="small" src="assets/img/chorus_fruit.png" alt=""><img class="small" src="assets/img/recovery_compass.png" alt=""></div><h3><span class="n">4</span><span data-i18n="s4_t"></span></h3><p data-i18n="s4_d"></p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="rules" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="rules_t"></h2>
+    <div class="card scroll" style="margin-top:18px"><table class="stack rules" id="rulesT"></table></div>
+    <div class="two mt-s">
+      <div class="card"><h3 data-i18n="g_t"></h3><ul class="list"><li data-i18n="g1"></li><li data-i18n="g2"></li><li data-i18n="g3"></li><li data-i18n="g4"></li><li data-i18n="g5"></li><li data-i18n="g6"></li></ul></div>
+      <div class="card death"><img src="assets/img/recovery_compass.png" alt=""><div><h3 data-i18n="death_t"></h3><p data-i18n="death_d"></p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="servers" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="srv_t"></h2>
+    <p class="lead2" data-i18n="srv_d"></p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_file"></p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t"></h2>
+    <p class="lead2" data-i18n="ver_d"></p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></p>
+    <h2 data-i18n="com_title"></h2>
+    <p class="lead2" data-i18n="com_text"></p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon"></a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord"></span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot"></span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn"></a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods"></a></div>
+    <small><span data-i18n="footer_disc"></span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

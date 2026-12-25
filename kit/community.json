@@ -1,0 +1,72 @@
+{
+ "made_by_a_brazilian": {
+  "en": "Made by a Brazilian",
+  "pt": "Feito por um brasileiro",
+  "es": "Hecho por un brasileño",
+  "zh": "由一位巴西人制作",
+  "fr": "Créé par un Brésilien",
+  "de": "Von einem Brasilianer gemacht",
+  "ja": "ブラジル人が制作",
+  "hi": "एक ब्राज़ीलियाई ने बनाया"
+ },
+ "community_title": {
+  "en": "An independent creator, with the community",
+  "pt": "Um produtor independente, com a comunidade",
+  "es": "Un creador independiente, con la comunidad",
+  "zh": "独立作者，与社区同行",
+  "fr": "Un créateur indépendant, avec la communauté",
+  "de": "Ein unabhängiger Entwickler, mit der Community",
+  "ja": "コミュニティと歩む個人制作",
+  "hi": "समुदाय के साथ एक स्वतंत्र निर्माता"
+ },
+ "community_text": {
+  "en": "The Steel Soul makes Minecraft mods on his own, without a studio or a publisher. We count on the community, and your support makes all the difference.",
+  "pt": "The Steel Soul faz mods de Minecraft por conta própria, sem estúdio nem empresa por trás. A gente conta com a comunidade, e o seu apoio faz toda a diferença.",
+  "es": "The Steel Soul hace mods de Minecraft por su cuenta, sin estudio ni empresa detrás. Contamos con la comunidad, y tu apoyo marca la diferencia.",
+  "zh": "The Steel Soul 独立制作 Minecraft 模组，背后没有工作室或公司。我们依靠社区，你的每一份支持都意义重大。",
+  "fr": "The Steel Soul crée des mods Minecraft en indépendant, sans studio ni éditeur. Nous comptons sur la communauté, et votre soutien change tout.",
+  "de": "The Steel Soul entwickelt Minecraft-Mods unabhängig, ohne Studio oder Firma. Wir zählen auf die Community, und deine Unterstützung macht den Unterschied.",
+  "ja": "The Steel Soulは、スタジオや会社に頼らず個人でMinecraftのModを作っています。支えはコミュニティのみなさんです。応援が大きな力になります。",
+  "hi": "The Steel Soul बिना किसी स्टूडियो या कंपनी के, अपने दम पर Minecraft मॉड बनाता है। हमें समुदाय का भरोसा है, और आपका साथ बहुत मायने रखता है।"
+ },
+ "support_patreon": {
+  "en": "Support on Patreon",
+  "pt": "Apoiar no Patreon",
+  "es": "Apoyar en Patreon",
+  "zh": "在 Patreon 上支持",
+  "fr": "Soutenir sur Patreon",
+  "de": "Auf Patreon unterstützen",
+  "ja": "Patreonで応援する",
+  "hi": "Patreon पर साथ दें"
+ },
+ "discord_soon": {
+  "en": "Discord: coming soon",
+  "pt": "Discord: em breve",
+  "es": "Discord: muy pronto",
+  "zh": "Discord：即将开放",
+  "fr": "Discord : bientôt",
+  "de": "Discord: kommt bald",
+  "ja": "Discord:近日公開",
+  "hi": "Discord: जल्द आ रहा है"
+ },
+ "discord_join": {
+  "en": "Join the Discord",
+  "pt": "Entrar no Discord",
+  "es": "Entrar al Discord",
+  "zh": "加入 Discord",
+  "fr": "Rejoindre le Discord",
+  "de": "Zum Discord",
+  "ja": "Discordに参加",
+  "hi": "Discord से जुड़ें"
+ },
+ "all_mods": {
+  "en": "All mods by The Steel Soul",
+  "pt": "Todos os mods do The Steel Soul",
+  "es": "Todos los mods de The Steel Soul",
+  "zh": "The Steel Soul 的全部模组",
+  "fr": "Tous les mods de The Steel Soul",
+  "de": "Alle Mods von The Steel Soul",
+  "ja": "The Steel Soulの全Mod",
+  "hi": "The Steel Soul के सभी मॉड"
+ }
+}

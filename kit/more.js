@@ -4,9 +4,11 @@
    To add a mod or change a text, edit only this file. */
 (function(){
 var R='https://the-steel-soul.github.io/',C='https://www.curseforge.com/minecraft/mc-mods/';
+var Y='https://www.youtube.com/channel/UCsAi4eMKfR_omAVljLK2Q7g';
 var L=['en','pt','es','zh','de','fr','ja','hi'];
 var T={title:['More mods by The Steel Soul','Mais mods do The Steel Soul','Más mods de The Steel Soul','The Steel Soul 的更多模组','Weitere Mods von The Steel Soul','Plus de mods de The Steel Soul','The Steel Soul のほかのMOD','The Steel Soul के और मॉड'],
-all:['See all mods','Ver todos os mods','Ver todos los mods','查看全部模组','Alle Mods ansehen','Voir tous les mods','すべてのMODを見る','सभी मॉड देखें']};
+all:['See all mods','Ver todos os mods','Ver todos los mods','查看全部模组','Alle Mods ansehen','Voir tous les mods','すべてのMODを見る','सभी मॉड देखें'],
+yt:['Videos on YouTube', 'Vídeos no YouTube', 'Videos en YouTube', 'YouTube 视频', 'Videos auf YouTube', 'Vidéos sur YouTube', 'YouTubeの動画', 'YouTube पर वीडियो']};
 var M={
 'potion-belt':['Potion Belt',['Potions on your waist, one key away.','Poções na cintura, a uma tecla de distância.','Pociones en la cintura, a una tecla de distancia.','药水挂在腰间，一键即用。','Tränke am Gürtel, nur eine Taste entfernt.','Des potions à la ceinture, à une touche de distance.','ポーションを腰に。キーひとつで使える。','कमर पर पोशन, बस एक कुंजी दूर।']],
 'explorers-belt':["Explorer's Belt",['Tools and throwables on your waist.','Ferramentas e arremessáveis na cintura.','Herramientas y arrojadizos en la cintura.','工具和投掷物，随身挂在腰间。','Werkzeuge und Wurfobjekte am Gürtel.','Outils et projectiles à la ceinture.','道具も投げ物も腰にまとめて。','औज़ार और फेंकने वाली चीज़ें कमर पर।']],
@@ -37,11 +39,12 @@ function run(){
  var r=h.attachShadow({mode:'open'});
  r.innerHTML='<style>:host{display:block;background:#15171c;color:#eceae4;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;text-align:left}'+
  '.w{max-width:1120px;margin:0 auto;padding:56px 20px}.h{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin:0 0 20px}h2{font-size:26px;line-height:1.25;margin:0;font-weight:700;color:inherit}'+
+ '.l{display:flex;flex-wrap:wrap;gap:0 24px}'+
  'ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}a{color:inherit}.h a{color:#e8b64c;text-underline-offset:3px;padding:8px 0}'+
  'li a{display:flex;flex-direction:column;gap:6px;height:100%;box-sizing:border-box;padding:16px;background:#20232b;border:2px solid #343945;text-decoration:none}li a:hover{border-color:#e8b64c}a:focus-visible{outline:3px solid #e8b64c;outline-offset:2px}'+
  'img{width:72px;height:72px;object-fit:contain;image-rendering:auto;margin-bottom:4px}b{font-size:17px;line-height:1.3}span{font-size:15px;color:#b9bcc6}'+
  '@media(max-width:860px){ul{grid-template-columns:1fr 1fr}}@media(max-width:480px){.w{padding:40px 16px}ul{grid-template-columns:1fr}li a{display:grid;grid-template-columns:56px 1fr;column-gap:14px;row-gap:2px}img{width:56px;height:56px;grid-row:1/3;margin:0}}</style>'+
- '<div class="w"><div class="h"><h2>'+T.title[i]+'</h2><a href="'+R+p+'">'+T.all[i]+'</a></div><ul>'+list.map(function(s){var m=M[s];return '<li><a href="'+(m[2]?C+s:R+s+'/'+p)+'"><img src="'+R+'a/'+s+'.webp" alt="" width="72" height="72" loading="lazy"><b>'+m[0]+'</b><span>'+m[1][i]+'</span></a></li>'}).join('')+'</ul></div>';
+ '<div class="w"><div class="h"><h2>'+T.title[i]+'</h2><div class="l"><a href="'+R+p+'">'+T.all[i]+'</a><a href="'+Y+'">'+T.yt[i]+'</a></div></div><ul>'+list.map(function(s){var m=M[s];return '<li><a href="'+(m[2]?C+s:R+s+'/'+p)+'"><img src="'+R+'a/'+s+'.webp" alt="" width="72" height="72" loading="lazy"><b>'+m[0]+'</b><span>'+m[1][i]+'</span></a></li>'}).join('')+'</ul></div>';
  var f=[].slice.call(document.querySelectorAll('footer')).pop();
  if(f&&f.parentNode)f.parentNode.insertBefore(h,f);else document.body.appendChild(h);
 }

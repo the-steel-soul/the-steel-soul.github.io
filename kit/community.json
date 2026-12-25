@@ -68,5 +68,16 @@
   "de": "Alle Mods von The Steel Soul",
   "ja": "The Steel Soulの全Mod",
   "hi": "The Steel Soul के सभी मॉड"
- }
+ },
+ "youtube_button": {
+  "en": "Videos on YouTube",
+  "pt": "Vídeos no YouTube",
+  "es": "Videos en YouTube",
+  "zh": "YouTube 视频",
+  "de": "Videos auf YouTube",
+  "fr": "Vidéos sur YouTube",
+  "ja": "YouTubeの動画",
+  "hi": "YouTube पर वीडियो"
+ },
+ "youtube_url": "https://www.youtube.com/channel/UCsAi4eMKfR_omAVljLK2Q7g"
 }

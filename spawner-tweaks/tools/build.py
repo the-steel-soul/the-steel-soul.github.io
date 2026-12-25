@@ -9,18 +9,6 @@ for k,c in dict(com_title='community_title',com_text='community_text',made='made
 items=json.load(open(os.path.join(ROOT,'tools','items.json'),encoding='utf-8'))
 FLAG='<svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg>'
 PAT='https://www.patreon.com/the_steel_soul'; HOME='https://the-steel-soul.github.io/'
-DISCS='13 cat blocks chirp far mall mellohi stal strad ward 11 wait otherside 5 pigstep relic creator creator_music_box precipice tears lava_chicken bounce flurry'.split()
-def board(l,b='',img=None):
-    i=L.index(l); t=lambda k: html.escape(T[k][i] if k in T else items[l][k]); src=img or (lambda n:f'{b}assets/img/{n}.png'); o=''
-    o+=f'<div class="sbar"><label>{t("vol")} <input id="vol" type="range" min="0" max="100" value="80"></label><span class="note" style="margin:0">{t("mute")}</span></div>'
-    for g,rows in SND:
-        o+=f'<h3 class="mt-s">{t(g)}</h3><div class="board">'
-        for sid,ic,n,key in rows:
-            ex=t('vars') if n>1 else t('loop') if sid=='spawner_idle' else ''
-            o+=f'<button type="button" class="snd" aria-pressed="false" data-id="{sid}" data-n="{n}"{" data-loop=1" if sid=="spawner_idle" else ""}><img src="{src(ic)}" alt=""><span>{t(key or "s_"+sid)}{f"<small>{ex}</small>" if ex else ""}</span><i></i></button>'
-        o+='</div>'
-    o+=f'<div class="card dd"><h3>{t("dd")}</h3><p>{t("dd_d")}</p><div class="ddrow"><button type="button" class="btn" id="ddplay" data-play="{t("play")}" data-stop="{t("stop")}">{t("play")}</button><input id="discs" type="range" min="0" max="23" value="0" aria-label="{t("discs")}"><output id="noise" data-t="{t("noise")}"></output></div><div class="dslots" aria-hidden="true">'
-    return o+''.join(f'<img src="{src("music_disc_"+d)}" alt="">' for d in DISCS)+'</div></div>'
 def page(l):
     i=L.index(l); b='' if l=='en' else '../'; url=SITE+('' if l=='en' else l+'/')
     t=lambda k: html.escape(T[k][i] if k in T else items[l][k])
@@ -49,19 +37,18 @@ def page(l):
 </head>
 <body>
 <nav class="top" aria-label="Spawner Tweaks"><div class="wrap top-in">
-<div class="menu"><a href="#sounds">{t("n_snd")}</a><a href="#how">{t("n_how")}</a><a href="#upgrades">{t("n_up")}</a><a href="#screens">{t("n_scr")}</a><a href="#support">{t("n_sup")}</a></div>
+<div class="menu"><a href="#how">{t("n_how")}</a><a href="#upgrades">{t("n_up")}</a><a href="#screens">{t("n_scr")}</a><a href="#support">{t("n_sup")}</a></div>
 <span class="br-top">{FLAG}<span>{t("made")}</span></span>
 <label class="lang"><span class="sr">{t("lang")}</span><select id="langSel">{"".join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)}</select></label>
 </div></nav>
 <main id="top">
 <header class="capa"><div class="wrap"><h1>Spawner Tweaks</h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p>
-<div class="row"><a class="btn" href="#sounds">{t("hear")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div>
+<div class="row"><a class="btn" href="#upgrades">{t("n_up")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div>
 <div class="cage" aria-hidden="true"><img src="{b}assets/img/spawner-big.png" alt="">{fl}</div></div></header>
-<div class="topo"><div class="wrap"><dl class="stats"><div><dt>15</dt><dd>{t("st_up")}</dd></div><div><dt>0</dt><dd>{t("st_new")}</dd></div><div><dt>19</dt><dd>{t("st_snd")}</dd></div></dl></div></div>
-<section id="sounds" class="sec"><div class="wrap"><h2>{t("n_snd")}</h2><p class="lead2">{t("snd_d")}</p>{board(l,b)}</div></section>
-<section id="how" class="sec dark"><div class="wrap"><h2>{t("n_how")}</h2><ol class="steps">{steps}</ol></div></section>
-<section id="upgrades" class="sec"><div class="wrap"><h2>{t("n_up")}</h2><p class="lead2">{t("up_d")}</p><div class="ups">{ups}</div></div></section>
-<section id="screens" class="sec dark"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png" width="1280" height="1056" alt="Speed" loading="lazy"></div></div></section>
+<div class="topo"><div class="wrap"><dl class="stats"><div><dt>15</dt><dd>{t("st_up")}</dd></div><div><dt>0</dt><dd>{t("st_new")}</dd></div></dl></div></div>
+<section id="how" class="sec"><div class="wrap"><h2>{t("n_how")}</h2><ol class="steps">{steps}</ol></div></section>
+<section id="upgrades" class="sec dark"><div class="wrap"><h2>{t("n_up")}</h2><p class="lead2">{t("up_d")}</p><div class="ups">{ups}</div></div></section>
+<section id="screens" class="sec"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png" width="1280" height="1056" alt="Speed" loading="lazy"></div></div></section>
 <section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
 <div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>
 </main>

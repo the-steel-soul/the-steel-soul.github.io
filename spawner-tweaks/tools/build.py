@@ -19,7 +19,7 @@ def page(l):
         for k,icn,lab,item,n,a,z in rows:
             ups+=f'<div class="up"><span class="cel"><img src="{b}assets/img/{icn}.png" alt=""></span><div><b>{lab}</b><span>{t("u_"+k)}</span><small>{t(item)} · '+(t('once') if n==1 else f'×{n}' if item in('discs','heads') else f'{n} {t("trim")}')+f'</small></div><em>{a+" → "+z if a else ""}</em></div>'
         ups+='</div>'
-    steps=''.join(f'<li class="card"><img src="{b}assets/img/{ic}.png" alt=""><h3>{n}. {t(k)}</h3><p>{t(k+"d")}</p></li>' for n,(k,ic) in enumerate((('h1','spawner'),('h2','netherite_upgrade'),('h3','netherite_pickaxe'),('h4','trim_rib')),1))
+    steps=''.join(f'<li class="card"><img src="{b}assets/img/{ic}.png" alt=""><h3>{n}. {t(k)}</h3><p>{t(k+"d")}</p></li>' for n,(k,ic) in enumerate((('h1','spawner'),('h2','netherite_pickaxe'),('h3','netherite_upgrade'),('h4','trim_rib')),1))
     tabs=''.join(f'<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-shot="{s}">{c}</button>' for n,(s,c) in enumerate(SCR))
     fl=''.join(f'<i style="left:{x}%;top:{y}%;animation-delay:-{d}s"></i>' for x,y,d in((30,48,0),(52,38,.5),(44,60,.9),(62,56,1.3),(22,62,1.6)))
     return f'''<!DOCTYPE html>
@@ -32,7 +32,7 @@ def page(l):
 <link rel="icon" href="{b}assets/favicon.png"><link rel="canonical" href="{url}">{alt}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}style.css"><link rel="stylesheet" href="{b}site.css?v=6">
+<link rel="stylesheet" href="{b}style.css"><link rel="stylesheet" href="{b}site.css?v=7">
 <script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
 </head>
 <body>
@@ -42,18 +42,18 @@ def page(l):
 <label class="lang"><span class="sr">{t("lang")}</span><select id="langSel">{"".join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)}</select></label>
 </div></nav>
 <main id="top">
-<header class="capa"><div class="wrap"><h1>Spawner Tweaks</h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p>
+<header class="capa"><div class="wrap"><h1>Spawner Tweaks</h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">Minecraft 1.20.1, 1.21.1, 26.2, 26.3, 26.4<br>Fabric, NeoForge, Forge</p>
 <div class="row"><a class="btn" href="#upgrades">{t("n_up")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div>
 <div class="cage" aria-hidden="true"><img src="{b}assets/img/spawner-big.png" alt="">{fl}</div></div></header>
 <div class="topo"><div class="wrap"><dl class="stats"><div><dt>14</dt><dd>{t("st_up")}</dd></div><div><dt>0</dt><dd>{t("st_new")}</dd></div></dl></div></div>
 <section id="how" class="sec"><div class="wrap"><h2>{t("n_how")}</h2><ol class="steps">{steps}</ol></div></section>
 <section id="upgrades" class="sec dark"><div class="wrap"><h2>{t("n_up")}</h2><p class="lead2">{t("up_d")}</p><div class="ups">{ups}</div></div></section>
-<section id="screens" class="sec"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png?v=6" width="1280" height="800" alt="Speed" loading="lazy"></div></div></section>
+<section id="screens" class="sec"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png?v=7" width="1280" height="800" alt="Speed" loading="lazy"></div></div></section>
 <section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
 <div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>
 </main>
 <footer><div class="wrap"><p class="br">{FLAG}<span>{t("foot")}</span></p><small>{t("disc")}</small></div></footer>
-<script>window.SITE_BASE='{b}'</script><script src="{b}app.js?v=6"></script>
+<script>window.SITE_BASE='{b}'</script><script src="{b}app.js?v=7"></script>
 </body>
 </html>
 '''

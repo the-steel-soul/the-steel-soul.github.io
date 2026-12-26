@@ -5,6 +5,7 @@
 .capa::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 50% 74%,#ff9a3d66,transparent 70%),linear-gradient(#0c1012e8,#0c101299 55%,#0c1012f2)}
 .capa .wrap{position:relative}.capa h1{text-shadow:0 5px 0 #5a2c08,0 9px 0 #000a}
 .dev{display:inline-block;margin-top:18px;padding:7px 14px;background:#0c1012;border:3px solid var(--ouro);color:var(--ouro);font:400 23px/1 var(--px)}
+.ver{margin-top:12px;color:#d9d4c7;font-size:16px;line-height:1.5}
 :lang(zh) .dev,:lang(ja) .dev,:lang(hi) .dev{font-size:16px;font-weight:700;line-height:1.3}
 .cage{position:relative;width:224px;height:224px;margin:14px auto 26px}.cage img{position:absolute;inset:0;width:100%;height:100%}
 .cage i{position:absolute;width:32px;height:32px;background:url(assets/img/flame.png) 0/100%;image-rendering:pixelated;animation:fl 1.8s infinite steps(8)}

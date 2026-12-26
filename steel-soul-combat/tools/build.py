@@ -1,0 +1,78 @@
+"""Builds index.html (English) and one folder per language.  Run: python3 tools/build.py
+Texts: tools/texts.py. Shared community texts: ../kit/community.json."""
+import html, json, os, sys
+ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
+from texts import *
+V=1  # raise when images, css, js or data change
+SITE="https://the-steel-soul.github.io/steel-soul-combat/"
+com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
+for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]
+D=json.loads(open(os.path.join(ROOT,'data.js'),encoding='utf-8').read()[9:].rstrip().rstrip(';'))
+FLAG='<svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg>'
+PAT='https://www.patreon.com/the_steel_soul'; HOME='https://the-steel-soul.github.io/'
+BEN=dict(blade="Bladesmith's Forge",axe="Axesmith's Forge",heavy="Heavy Weapons Forge",pole="Polearm Workbench",fist="Brawler's Workbench")
+MOVES=(('royal_sword','The Last Standing','r1'),('royal_axe','Berserker','r2'),('royal_spear',"Ocean's Wrath",'r3'),('royal_shield_gauntlets','Thunderclap','r4'),('royal_mace','Endfall','r5'))
+EL=(('g1','blaze_powder fire magma'),('g2','blue_ice snowball'),('g3','wind'),('g4','echo'),('g5','potato eye puffer'),('g6','pearl chorus'),('g7','copper'))
+def page(l):
+    i=L.index(l); b='' if l=='en' else '../'; url=SITE+('' if l=='en' else l+'/'); im='pt' if l=='pt' else 'en'
+    t=lambda k: html.escape(T[k][i]); w=lambda k: html.escape(A[k][i])
+    src=lambda n: f'{b}assets/img/{n}.png?v={V}'
+    ico=lambda k: f'<i class="ic" style="--n:{D["icon"].index(k)}"></i>'
+    alt=''.join(f'<link rel="alternate" hreflang="{HTML[x]}" href="{SITE}{"" if x=="en" else x+"/"}">' for x in L)+f'<link rel="alternate" hreflang="x-default" href="{SITE}">'
+    lay=''.join(f'<li class="card"><p class="ics">{"".join(map(ico,ic.split())) if ic else "".join(f"""<i class="seal" style="--n:{n}"></i>""" for n in (0,2,10))}</p><h3>{n}. {t(k)}</h3><p>{t(k+"d")}</p></li>' for n,(k,ic) in enumerate((('l1','iron stick leather'),('l2','quartz diamond redstone'),('l3','potato blaze_powder wind'),('l4','')),1))
+    tab=''.join(f'<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-shot="{s}">{w(d) if isinstance(d,str) else html.escape(d[i])}</button>' for n,(s,d) in enumerate(SCR))
+    bens=''.join(f'<figure class="card"><img src="{src("bench-"+k)}" alt="" loading="lazy"><h3>{html.escape(n)}</h3><p>{", ".join(w(x) for x in D["bens"][k])}</p></figure>' for k,n in BEN.items())
+    seals=''.join(f'<li><i class="seal" style="--n:{n}"></i><div><b>{s}</b><small class="k-{k}">{t("t_"+k)}{f" · {c} s" if c else ""}</small><span>{html.escape(d[i])}</span></div></li>' for n,(s,k,c,d) in enumerate(S))
+    els=''.join(f'<li class="card"><p class="ics">{"".join(map(ico,ic.split()))}</p><h3>{t(k)}</h3><p>{t(k+"d")}</p></li>' for k,ic in EL)
+    mv=lambda n: f'<div class="move" tabindex="0">'+''.join(f'<img src="{src(f"move-{n}-{k}")}" width="448" height="336" alt="{k}/4" loading="lazy">' for k in(1,2,3,4))+'</div>'
+    roy=''.join(f'<article><h3>{html.escape(n)} <small>{html.escape(a)}</small></h3><p class="lead2">{t(k)}</p>{mv(n)}</article>'.replace(f'<h3>{html.escape(n)} ',f'<h3>{w(n)} ') for n,a,k in MOVES)
+    dodge=''.join(f'<tr><td>{w(k)}</td><td><strong>{v}%</strong></td></tr>' for k,v in(('knuckles',12),('dual_katars',12),('dual_tonfas',10),('combat_gauntlets',8)))
+    man=''.join(f'<figure><canvas data-man="{n}" width="32" height="32"></canvas><figcaption>{t(k)}</figcaption></figure>' for n,k in enumerate(('m1','m2','m3')))
+    txt=json.dumps(dict(arms={k:v[i] for k,v in A.items()},mat={k:v[i] for k,v in MAT.items()},part={k:T['p_'+k][i] for k in'HDCSWF'},fam=[T['f_'+k][i] for k in('blade','axe','heavy','pole','fist','royal')],s=[T[k][i] for k in('s_dmg','s_spd','s_rch','s_pen')],iron=T['s_iron'][i],neth=T['s_neth'][i],royal=T['s_royal'][i],comma=l in('pt','es','de','fr')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    return f'''<!DOCTYPE html>
+<html lang="{HTML[l]}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t("title")}</title>
+<meta name="description" content="{t("desc")}">
+<meta property="og:title" content="Steel Soul Combat"><meta property="og:description" content="{t("lead")}"><meta property="og:image" content="{SITE}assets/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{b}assets/favicon.png"><link rel="canonical" href="{url}">{alt}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{b}style.css"><link rel="stylesheet" href="{b}site.css?v={V}">
+<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
+</head>
+<body>
+<nav class="top" aria-label="Steel Soul Combat"><div class="wrap top-in">
+<div class="menu"><a href="#build">{t("n_build")}</a><a href="#weapons">{t("n_arms")}</a><a href="#fists">{t("n_fist")}</a><a href="#benches">{t("n_bench")}</a><a href="#seals">{t("n_seal")}</a><a href="#royal">{t("n_royal")}</a><a href="#support">{t("n_sup")}</a></div>
+<span class="br-top">{FLAG}<span>{t("made")}</span></span>
+<label class="lang"><span class="sr">{t("lang")}</span><select id="langSel">{"".join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)}</select></label>
+</div></nav>
+<main id="top">
+<header class="capa"><div class="wrap"><h1><img src="{b}assets/logo.webp" width="900" height="582" alt="The Steel Soul Combat"></h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">{t("plan")}: Minecraft 1.20.1, 1.21.1, 26.2, 26.3, 26.4<br>Fabric, NeoForge, Forge</p>
+<div class="row"><a class="btn" href="#build">{t("b_t")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div></div></header>
+<div class="topo"><div class="wrap"><dl class="stats"><div><dt>32</dt><dd>{t("st_a")}</dd></div><div><dt>5</dt><dd>{t("st_b")}</dd></div><div><dt>22</dt><dd>{t("st_c")}</dd></div><div><dt>5</dt><dd>{t("st_d")}</dd></div></dl></div></div>
+<section id="how" class="sec"><div class="wrap"><h2>{t("how")}</h2><ol class="steps">{lay}</ol></div></section>
+<section id="build" class="sec dark"><div class="wrap"><h2>{t("b_t")}</h2><p class="lead2">{t("b_d")}</p>
+<div class="forge"><div class="gui"><canvas id="big" class="cel" width="32" height="32" aria-hidden="true"></canvas><div class="pick"><label><span class="sr">{t("b_w")}</span><select id="arm"></select></label><button type="button" class="btn sm" id="rnd">{t("b_r")}</button></div><dl id="stats"></dl><p class="note" id="statNote"></p></div><div id="parts"></div></div></div></section>
+<section id="weapons" class="sec"><div class="wrap"><h2>{t("a_t")}</h2><p class="lead2">{t("a_d")}</p><div class="mats" id="metal"></div><div id="fams"></div><figure class="cmp"><img src="{src("compare")}" width="928" height="236" alt="" loading="lazy"><figcaption class="note">{t("a_c")}</figcaption></figure></div></section>
+<section id="fists" class="sec dark"><div class="wrap"><h2>{t("z_t")}</h2><p class="lead2">{t("z_d")}</p><div class="two">
+<div class="card"><h3>{t("z_s")}</h3><div class="man">{man}</div><p>{t("z_sd")}</p></div>
+<div class="card"><h3>{t("z_h")}</h3><table class="dodge"><tbody>{dodge}</tbody></table><p class="note">{t("z_n")}</p><h4>{t("z_b")}</h4><p>{t("z_bd")}</p></div></div></div></section>
+<section id="benches" class="sec"><div class="wrap"><h2>{t("w_t")}</h2><p class="lead2">{t("w_d")}</p><div class="bens">{bens}</div>
+<h3 class="mt">{t("w_s")}</h3><div class="tabs">{tab}</div><div class="shot"><img id="shot" data-lang="{im}" src="{src("screen-espada-"+im)}" width="636" height="462" alt="{w("shortsword")}" loading="lazy"></div></div></section>
+<section id="seals" class="sec dark"><div class="wrap"><h2>{t("e_t")}</h2><p class="lead2">{t("e_d")}</p><ul class="seals">{seals}</ul>
+<h3 class="mt">{t("g_t")}</h3><p class="lead2">{t("g_d")}</p><ul class="steps els">{els}</ul></div></section>
+<section id="hud" class="sec"><div class="wrap"><h2>{t("h_t")}</h2><p class="lead2">{t("h_d")}</p><div class="huds"><img src="{src("hud-"+im)}" width="900" height="504" alt="HUD" loading="lazy"><div><img src="{src("wheel-"+im)}" width="720" height="570" alt="" loading="lazy"><p><kbd>B</kbd> {t("k_b")}</p><p><kbd>N</kbd> {t("k_n")}</p></div></div></div></section>
+<section id="royal" class="sec dark"><div class="wrap"><h2>{t("r_t")}</h2><p class="lead2">{t("r_d")}</p>{roy}<article><h3>{t("r6t")}</h3><p class="lead2">{t("r6")}</p>{mv("boss")}</article></div></section>
+<section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
+<div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>
+</main>
+<footer><div class="wrap"><p class="br">{FLAG}<span>{t("foot")}</span></p><small>{t("disc")}</small></div></footer>
+<script>window.SITE_BASE='{b}';window.TX={txt}</script><script src="{b}data.js?v={V}"></script><script src="{b}app.js?v={V}"></script>
+</body>
+</html>
+'''
+if __name__=='__main__':
+    for l in L:
+        d=ROOT if l=='en' else os.path.join(ROOT,l); os.makedirs(d,exist_ok=True); open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(page(l)); print('wrote',l)

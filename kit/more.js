@@ -19,6 +19,7 @@ var M={
 'craftpedia':['Craftpedia',['Recipes, drops, ores and potions in one search.','Receitas, drops, minérios e poções numa busca só.','Recetas, drops, minerales y pociones en una sola búsqueda.','配方、掉落、矿石和药水，一次搜到。','Rezepte, Drops, Erze und Tränke in einer Suche.','Recettes, butins, minerais et potions en une recherche.','レシピも戦利品も鉱石もポーションも、まとめて検索。','रेसिपी, ड्रॉप, अयस्क और पोशन एक ही खोज में।']],
 'mega-shields':['Mega Shields',['A full armory of shields, each with its own power.','Um arsenal de escudos, cada um com seu poder.','Un arsenal de escudos, cada uno con su poder.','一整套盾牌，每一面都有自己的能力。','Ein Arsenal an Schilden, jeder mit eigener Kraft.','Un arsenal de boucliers, chacun avec son pouvoir.','それぞれ違う力を持つ盾がずらり。','ढालों का पूरा भंडार, हर एक की अपनी शक्ति।']],
 'steel-soul-archery':['Steel Soul Archery',['Bows, arrows and quivers you build part by part.','Arcos, flechas e aljavas montados peça por peça.','Arcos, flechas y carcajs que montas pieza a pieza.','弓、箭和箭袋，由你逐件组装。','Bögen, Pfeile und Köcher, Teil für Teil gebaut.','Arcs, flèches et carquois assemblés pièce par pièce.','弓も矢も矢筒も、パーツから組み立てる。','धनुष, तीर और तरकश, हिस्सा-दर-हिस्सा बनाएँ।']],
+'steel-soul-combat':['Steel Soul Combat',['Swords, axes, hammers and spears you build part by part.','Espadas, machados, martelos e lanças montados peça por peça.','Espadas, hachas, martillos y lanzas que montas pieza a pieza.','剑、斧、锤和矛，由你逐件组装。','Schwerter, Äxte, Hämmer und Speere, Teil für Teil gebaut.','Épées, haches, marteaux et lances assemblés pièce par pièce.','剣も斧もハンマーも槍も、パーツから組み立てる。','तलवार, कुल्हाड़ी, हथौड़े और भाले, हिस्सा-दर-हिस्सा बनाएँ।']],
 'create-elixir-gear':['Create: Elixir Gear',['A steampunk exosuit for Create that injects potions.','Um exoesqueleto steampunk para o Create que injeta poções.','Un exoesqueleto steampunk para Create que inyecta pociones.','适用于 Create 的蒸汽朋克外骨骼，可注射药水。','Ein Steampunk-Exoskelett für Create, das Tränke injiziert.','Un exosquelette steampunk pour Create qui injecte des potions.','ポーションを注射する、Create用スチームパンク外骨格。','Create के लिए स्टीमपंक एक्सोसूट, जो पोशन इंजेक्ट करता है।']]};
 var S={
 'potion-belt':['explorers-belt','inventory-remember','create-elixir-gear','craftpedia'],
@@ -27,7 +28,8 @@ var S={
 'spawner-tweaks':['the-vanilla-tweaks','inventory-remember','craftpedia','potion-belt'],
 'craftpedia':['inventory-remember','potion-belt','the-vanilla-tweaks','create-elixir-gear'],
 'mega-shields':['steel-soul-archery','potion-belt','explorers-belt','inventory-remember'],
-'steel-soul-archery':['mega-shields','potion-belt','explorers-belt','inventory-remember'],
+'steel-soul-archery':['steel-soul-combat','mega-shields','potion-belt','explorers-belt'],
+'steel-soul-combat':['steel-soul-archery','mega-shields','potion-belt','inventory-remember'],
 'create-elixir-gear':['potion-belt','craftpedia','explorers-belt','inventory-remember'],
 'steel-soul-mounts':['steel-soul-archery','mega-shields','the-vanilla-tweaks','inventory-remember'],
 'villagers-kingdom':['steel-soul-archery','mega-shields','craftpedia','inventory-remember']};

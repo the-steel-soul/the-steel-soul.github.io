@@ -1,13 +1,13 @@
 // 3D viewers (bosses and Royal weapons). Loads three.js only when one of them gets close to the screen.
 (function(){
 var base=window.SITE_BASE||'',boxes=[].slice.call(document.querySelectorAll('.view3')),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,loading=null;
-var CAM={ender:[215,33],brute:[190,25],viking:[185,27],sentinel:[232,41],drowned:[195,30],w_sword:[175,20],w_axe:[170,13],w_spear:[212,16],w_gaunt:[122,-1],w_mace:[212,9]},YAW={w_gaunt:.9};
+var CAM={ender:[225,34],brute:[190,25],viking:[205,31],sentinel:[232,41],drowned:[195,30],w_sword:[200,26],w_axe:[170,13],w_spear:[212,16],w_gaunt:[122,-1],w_mace:[212,9]},YAW={w_gaunt:.9};
 function js(u){return new Promise(function(ok,no){var s=document.createElement('script');s.src=base+u;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
-function load(){return loading||(loading=js('vendor/three.min.js').then(function(){return js('bosses.js?v=2')}).then(function(){return js('boss-view.js?v=2')}))}
+function load(){return loading||(loading=js('vendor/three.min.js').then(function(){return js('bosses.js?v=4')}).then(function(){return js('boss-view.js?v=4')}))}
 function start(el){var cv=el.querySelector('canvas'),arms=el.id==='arms',pw=arms?{}:JSON.parse(el.dataset.power),k,mode='idle',t0=performance.now(),yaw=-.5,spin=!still,on=false,held=null,ready=false,v;
  try{v=new BossView(cv,base+'assets/img/',function(){ready=true;frame()})}catch(e){el.classList.add('no3d');return}
  function size(){var r=cv.getBoundingClientRect(),q=Math.min(2,window.devicePixelRatio||1);v.size(Math.round(r.width*q),Math.round(r.height*q))}
- function frame(){if(!ready)return;var t=(performance.now()-t0)/1000,c=CAM[k],m=arms&&k==='w_gaunt'?'power':mode;if(still&&m==='idle')t=1;v.draw(m,t,yaw,{d:c[0],cy:c[1],solo:arms,nofloor:arms,el:arms?6:13,px:k==='sentinel'?48:42})}
+ function frame(){if(!ready)return;var t=(performance.now()-t0)/1000,c=CAM[k],m=arms&&k==='w_gaunt'?'power':mode;if(still&&m==='idle')t=1;var far=k==='ender'&&m==='power';v.draw(m,t,far?yaw-.6:yaw,{d:far?380:c[0],cz:far?40:undefined,cy:c[1],solo:arms,nofloor:arms,el:arms?6:13,px:k==='sentinel'?48:42})}
  function loop(){if(!on)return;if(arms&&spin&&!held)yaw+=.006;frame();requestAnimationFrame(loop)}
  function pick(n){k=n;v.set(n);yaw=YAW[n]===undefined?-.5:YAW[n];el.querySelectorAll('[data-model]').forEach(function(b){var s=b.dataset.model===n;b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)});el.querySelectorAll('[data-info]').forEach(function(d){d.hidden=d.dataset.info!==n});
   var p=el.querySelector('[data-mode=power]');if(p)p.textContent=pw[n];var h=el.querySelector('[data-mode=throw]');if(h)h.hidden=n!=='viking';go('idle')}

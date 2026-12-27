@@ -3,7 +3,7 @@ Texts: tools/texts.py. Shared community texts: ../kit/community.json."""
 import html, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from texts import *
-V=3  # raise when images, css, js or data change
+V=4  # raise when images, css, js or data change
 SITE="https://the-steel-soul.github.io/steel-soul-combat/"
 com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
 for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]
@@ -13,7 +13,7 @@ PAT='https://www.patreon.com/the_steel_soul'; HOME='https://the-steel-soul.githu
 BEN=dict(blade="Bladesmith's Forge",axe="Axesmith's Forge",heavy="Heavy Weapons Forge",pole="Polearm Workbench",fist="Brawler's Workbench")
 MOVES=(('royal_sword','The Last Standing','r1'),('royal_axe','Berserker','r2'),('royal_spear',"Ocean's Wrath",'r3'),('royal_shield_gauntlets','Thunderclap','r4'),('royal_mace','Endfall','r5'))
 EL=(('g1','blaze_powder fire magma'),('g2','blue_ice snowball'),('g3','wind'),('g4','echo'),('g5','potato eye puffer'),('g6','pearl chorus'),('g7','copper'))
-BO=(('sentinel','v1',5,'royal_sword','The Last Standing'),('viking','v2',3,'royal_axe','Berserker'),('drowned','v3',3,'royal_spear',"Ocean's Wrath"),('brute','v4',3,'royal_shield_gauntlets','Thunderclap'),('ender','v5',4,'royal_mace','Endfall'))
+BO=(('sentinel','v1',5,'royal_sword','The Last Standing'),('viking','v2',3.5,'royal_axe','Berserker'),('drowned','v3',3,'royal_spear',"Ocean's Wrath"),('brute','v4',3,'royal_shield_gauntlets','Thunderclap'),('ender','v5',4,'royal_mace','Endfall'))
 WE=(('w_sword','royal_sword','r1l'),('w_axe','royal_axe','r2l'),('w_spear','royal_spear','r3l'),('w_gaunt','royal_shield_gauntlets','r4l'),('w_mace','royal_mace','r5l'))
 def page(l):
     i=L.index(l); b='' if l=='en' else '../'; url=SITE+('' if l=='en' else l+'/'); im='pt' if l=='pt' else 'en'
@@ -30,7 +30,7 @@ def page(l):
     roy=''.join(f'<article><h3>{html.escape(n)} <small>{html.escape(a)}</small></h3><p class="lead2">{t(k)}</p>{mv(n)}</article>'.replace(f'<h3>{html.escape(n)} ',f'<h3>{w(n)} ') for n,a,k in MOVES)
     def view(i_,L_,boss):
         tb=''.join(f'<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-model="{x[0]}">{t(x[1]) if boss else w(x[1])}</button>' for n,x in enumerate(L_))
-        inf=''.join((f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{t(x[1])}</h3><p class="big3">{x[2]} {t("q_h")} · {w(x[3])}</p><p>{t(x[1]+"d")}</p></div>' if boss else f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{w(x[1])}</h3><p>{t(x[2])}</p></div>') for n,x in enumerate(L_))
+        inf=''.join((f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{t(x[1])}</h3><p class="big3">{str(x[2]).replace(".","," if l in ("pt","es","de","fr") else ".")} {t("q_h")} · {w(x[3])}</p><p>{t(x[1]+"d")}</p></div>' if boss else f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{w(x[1])}</h3><p>{t(x[2])}</p></div>') for n,x in enumerate(L_))
         md=''.join(f'<button type="button" class="btn alt sm" data-mode="{k}"{h_}>{tx}</button>' for k,tx,h_ in (('idle',t('q_idle'),''),('walk',t('q_walk'),''),('power','The Last Standing',''),('throw',t('q_throw'),' hidden'))) if boss else ''
         pw=html.escape(json.dumps({x[0]:x[4] for x in L_})) if boss else ''
         return f'<div class="view3" id="{i_}" data-power="{pw}"><div class="tabs">{tb}</div><div class="v3"><canvas aria-label="3D" role="img"></canvas><div class="v3i">{inf}<div class="tabs modes">{md}</div></div></div></div>'
@@ -74,7 +74,7 @@ def page(l):
 <section id="hud" class="sec"><div class="wrap"><h2>{t("h_t")}</h2><p class="lead2">{t("h_d")}</p><div class="huds"><img src="{src("hud-"+im)}" width="900" height="504" alt="HUD" loading="lazy"><div><img src="{src("wheel-"+im)}" width="720" height="570" alt="" loading="lazy"><p><kbd>B</kbd> {t("k_b")}</p><p><kbd>N</kbd> {t("k_n")}</p></div></div></div></section>
 <section id="royal" class="sec dark"><div class="wrap"><h2>{t("r_t")}</h2><p class="lead2">{t("r_d")} {t("r_v")}.</p>{view("arms",WE,0)}{roy}</div></section>
 <section id="bosses" class="sec"><div class="wrap"><h2>{t("q_t")}</h2><p class="lead2">{t("q_d")}</p>{view("boss",BO,1)}
-<figure class="cmp"><img src="{src("bosses-line")}" width="1568" height="404" alt="" loading="lazy"><figcaption class="note">{t("q_line")}</figcaption></figure></div></section>
+<figure class="cmp"><img src="{src("bosses-line")}" width="1623" height="405" alt="" loading="lazy"><figcaption class="note">{t("q_line")}</figcaption></figure></div></section>
 <section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
 <div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>
 </main>

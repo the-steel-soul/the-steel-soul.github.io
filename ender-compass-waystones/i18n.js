@@ -99,7 +99,7 @@ I18N.en = {
  "g5": "Changed the banner? Save the same block again to update it, for free.",
  "g6": "With the mod, Compasses have 128 durability and no longer stack.",
  "death_t": "Back to where you died",
- "death_d": "Put a Recovery Compass in the fuel screen and Last Death goes to the top of the list. Follow the needle or teleport. Once you arrive, it clears itself.",
+ "death_d": "Put a Recovery Compass in the fuel screen and Last Death goes to the top of the list. Follow the needle or teleport. Once you arrive, it clears itself. From 1.12.2 to 1.18.2 there is no Recovery Compass, so the mod records where you died by itself.",
  "srv_t": "For servers",
  "srv_d": "Install it on the server and on every client. The server checks the cost, the block and the landing spot before each teleport.",
  "th_opt": "Option",
@@ -109,7 +109,8 @@ I18N.en = {
  "c_max": "Places each Compass can hold.",
  "c_rad": "How far the banner can be from the block.",
  "cfg_file": "The settings are in the world’s serverconfig folder: endercompass-server.toml on Forge and NeoForge, a .properties file on Fabric.",
- "ver_d": "On Fabric, also install Fabric API. Forge and NeoForge need nothing else."
+ "ver_d": "On Fabric, also install Fabric API. Forge and NeoForge need nothing else.",
+ "ver_old": "On 1.12.2, 1.14.4 and 1.15.2 there are no Lodestones yet: the named Banner itself is the destination. Shift + right-click it with the Compass."
 };
 
 I18N.pt = {
@@ -209,7 +210,7 @@ I18N.pt = {
  "g5": "Mudou o estandarte? Salve o mesmo bloco de novo para atualizar, de graça.",
  "g6": "Com o mod, a bússola tem 128 de durabilidade e não empilha mais.",
  "death_t": "De volta para onde você morreu",
- "death_d": "Coloque uma Bússola de Retomada na tela de combustível, e a Última Morte vai para o topo da lista. Siga a agulha ou teleporte. Ao chegar, ela some sozinha.",
+ "death_d": "Coloque uma Bússola de Retomada na tela de combustível, e a Última Morte vai para o topo da lista. Siga a agulha ou teleporte. Ao chegar, ela some sozinha. Da 1.12.2 à 1.18.2 não existe Bússola de Retomada, então o mod guarda sozinho onde você morreu.",
  "srv_t": "Para servidores",
  "srv_d": "Instale no servidor e em todos os jogadores. O servidor confere o custo, o bloco e o ponto de chegada antes de cada teleporte.",
  "th_opt": "Opção",
@@ -219,7 +220,8 @@ I18N.pt = {
  "c_max": "Lugares que cada bússola guarda.",
  "c_rad": "Distância máxima entre o estandarte e o bloco.",
  "cfg_file": "As opções ficam na pasta serverconfig do mundo: endercompass-server.toml no Forge e NeoForge, um arquivo .properties no Fabric.",
- "ver_d": "No Fabric, instale também a Fabric API. Forge e NeoForge não precisam de mais nada."
+ "ver_d": "No Fabric, instale também a Fabric API. Forge e NeoForge não precisam de mais nada.",
+ "ver_old": "Na 1.12.2, 1.14.4 e 1.15.2 ainda não existe Magnetita: o próprio estandarte com nome é o destino. Agache e clique com o botão direito nele usando a bússola."
 };
 
 I18N.es = {
@@ -319,7 +321,7 @@ I18N.es = {
  "g5": "¿Cambiaste el estandarte? Guarda otra vez el mismo bloque para actualizarlo, gratis.",
  "g6": "Con el mod, la brújula tiene 128 de durabilidad y ya no se apila.",
  "death_t": "Vuelve a donde moriste",
- "death_d": "Pon una brújula de recuperación en la pantalla de combustible y la Última Muerte pasa al inicio de la lista. Sigue la aguja o teletranspórtate. Al llegar, se borra sola.",
+ "death_d": "Pon una brújula de recuperación en la pantalla de combustible y la Última Muerte pasa al inicio de la lista. Sigue la aguja o teletranspórtate. Al llegar, se borra sola. De la 1.12.2 a la 1.18.2 no existe la brújula de recuperación, así que el mod guarda solo dónde moriste.",
  "srv_t": "Para servidores",
  "srv_d": "Instálalo en el servidor y en todos los clientes. El servidor comprueba el coste, el bloque y el punto de llegada antes de cada teletransporte.",
  "th_opt": "Opción",
@@ -329,7 +331,8 @@ I18N.es = {
  "c_max": "Lugares que guarda cada brújula.",
  "c_rad": "Distancia máxima entre el estandarte y el bloque.",
  "cfg_file": "Las opciones están en la carpeta serverconfig del mundo: endercompass-server.toml en Forge y NeoForge, un archivo .properties en Fabric.",
- "ver_d": "En Fabric, instala también Fabric API. Forge y NeoForge no necesitan nada más."
+ "ver_d": "En Fabric, instala también Fabric API. Forge y NeoForge no necesitan nada más.",
+ "ver_old": "En 1.12.2, 1.14.4 y 1.15.2 todavía no hay magnetita: el propio estandarte con nombre es el destino. Agáchate y haz clic derecho en él con la brújula."
 };
 
 I18N.zh = {
@@ -429,7 +432,7 @@ I18N.zh = {
  "g5": "换了旗帜？再次保存同一方块即可免费更新。",
  "g6": "安装模组后，指南针有 128 点耐久，且不能再堆叠。",
  "death_t": "回到死亡地点",
- "death_d": "在燃料界面放入追溯指针，“上次死亡”就会出现在列表顶部。跟随指针或直接传送，到达后会自动清除。",
+ "death_d": "在燃料界面放入追溯指针，“上次死亡”就会出现在列表顶部。跟随指针或直接传送，到达后会自动清除。 1.12.2 到 1.18.2 没有追溯指针，模组会自动记录你的死亡位置。",
  "srv_t": "服务器",
  "srv_d": "服务器和所有客户端都要安装。每次传送前，服务器会检查消耗、方块和落点。",
  "th_opt": "选项",
@@ -439,7 +442,8 @@ I18N.zh = {
  "c_max": "每个指南针可保存的地点数。",
  "c_rad": "旗帜与方块之间的最大距离。",
  "cfg_file": "配置位于世界的 serverconfig 文件夹：Forge 和 NeoForge 为 endercompass-server.toml，Fabric 为 .properties 文件。",
- "ver_d": "Fabric 版还需安装 Fabric API。Forge 和 NeoForge 无需其他依赖。"
+ "ver_d": "Fabric 版还需安装 Fabric API。Forge 和 NeoForge 无需其他依赖。",
+ "ver_old": "1.12.2、1.14.4 和 1.15.2 还没有磁石：已命名的旗帜本身就是目的地。潜行并用指南针右键点击它。"
 };
 
 I18N.de = {
@@ -539,7 +543,7 @@ I18N.de = {
  "g5": "Banner geändert? Speichere denselben Block noch einmal, das ist kostenlos.",
  "g6": "Mit der Mod hat der Kompass 128 Haltbarkeit und ist nicht mehr stapelbar.",
  "death_t": "Zurück zum Todesort",
- "death_d": "Leg einen Bergungskompass in den Treibstoff-Bildschirm, und Letzter Tod steht oben in der Liste. Folge der Nadel oder teleportiere dich. Bei der Ankunft verschwindet der Eintrag.",
+ "death_d": "Leg einen Bergungskompass in den Treibstoff-Bildschirm, und Letzter Tod steht oben in der Liste. Folge der Nadel oder teleportiere dich. Bei der Ankunft verschwindet der Eintrag. Von 1.12.2 bis 1.18.2 gibt es keinen Bergungskompass, daher merkt sich die Mod deinen Todesort selbst.",
  "srv_t": "Für Server",
  "srv_d": "Installiere die Mod auf dem Server und bei allen Spielern. Vor jedem Teleport prüft der Server Kosten, Block und Landeplatz.",
  "th_opt": "Option",
@@ -549,7 +553,8 @@ I18N.de = {
  "c_max": "Orte, die ein Kompass speichern kann.",
  "c_rad": "Wie weit das Banner vom Block entfernt sein darf.",
  "cfg_file": "Die Einstellungen liegen im Ordner serverconfig der Welt: endercompass-server.toml bei Forge und NeoForge, eine .properties-Datei bei Fabric.",
- "ver_d": "Für Fabric brauchst du zusätzlich die Fabric API. Forge und NeoForge brauchen nichts weiter."
+ "ver_d": "Für Fabric brauchst du zusätzlich die Fabric API. Forge und NeoForge brauchen nichts weiter.",
+ "ver_old": "In 1.12.2, 1.14.4 und 1.15.2 gibt es noch keine Leitsteine: Das benannte Banner selbst ist das Ziel. Schleiche und klicke es mit dem Kompass rechts an."
 };
 
 I18N.fr = {
@@ -649,7 +654,7 @@ I18N.fr = {
  "g5": "Bannière changée ? Enregistrez de nouveau le même bloc, c’est gratuit.",
  "g6": "Avec le mod, la boussole a 128 de durabilité et ne s’empile plus.",
  "death_t": "Retour sur le lieu de votre mort",
- "death_d": "Placez une boussole de récupération dans l’écran de carburant : Dernière Mort passe en tête de liste. Suivez l’aiguille ou téléportez-vous. À l’arrivée, l’entrée s’efface.",
+ "death_d": "Placez une boussole de récupération dans l’écran de carburant : Dernière Mort passe en tête de liste. Suivez l’aiguille ou téléportez-vous. À l’arrivée, l’entrée s’efface. De la 1.12.2 à la 1.18.2, la boussole de récupération n’existe pas : le mod retient tout seul l’endroit de votre mort.",
  "srv_t": "Pour les serveurs",
  "srv_d": "Installez-le sur le serveur et chez tous les joueurs. Le serveur vérifie le coût, le bloc et le point d’arrivée avant chaque téléportation.",
  "th_opt": "Option",
@@ -659,7 +664,8 @@ I18N.fr = {
  "c_max": "Lieux que chaque boussole peut retenir.",
  "c_rad": "Distance maximale entre la bannière et le bloc.",
  "cfg_file": "Les réglages sont dans le dossier serverconfig du monde : endercompass-server.toml sur Forge et NeoForge, un fichier .properties sur Fabric.",
- "ver_d": "Sur Fabric, installez aussi Fabric API. Forge et NeoForge ne demandent rien d’autre."
+ "ver_d": "Sur Fabric, installez aussi Fabric API. Forge et NeoForge ne demandent rien d’autre.",
+ "ver_old": "En 1.12.2, 1.14.4 et 1.15.2, la magnétite n’existe pas encore : la bannière nommée est elle-même la destination. Accroupissez-vous et faites un clic droit dessus avec la boussole."
 };
 
 I18N.ja = {
@@ -759,7 +765,7 @@ I18N.ja = {
  "g5": "旗を変えたら、同じブロックをもう一度保存すれば無料で更新できます。",
  "g6": "Modを入れると、コンパスは耐久値128になり、スタックできなくなります。",
  "death_t": "死んだ場所へ戻る",
- "death_d": "燃料画面にリカバリーコンパスを入れると、「最後の死亡」が一覧の先頭に出ます。針をたどるかテレポート。到着すると自動で消えます。",
+ "death_d": "燃料画面にリカバリーコンパスを入れると、「最後の死亡」が一覧の先頭に出ます。針をたどるかテレポート。到着すると自動で消えます。 1.12.2〜1.18.2にはリカバリーコンパスがないため、Modが死亡地点を自動で記録します。",
  "srv_t": "サーバー向け",
  "srv_d": "サーバーと全クライアントに導入してください。テレポート前にサーバーがコスト、ブロック、到着地点を確認します。",
  "th_opt": "設定",
@@ -769,7 +775,8 @@ I18N.ja = {
  "c_max": "コンパス1個に保存できる場所の数。",
  "c_rad": "旗とブロックの最大距離。",
  "cfg_file": "設定はワールドのserverconfigフォルダーにあります。ForgeとNeoForgeはendercompass-server.toml、Fabricは.propertiesファイルです。",
- "ver_d": "FabricではFabric APIも必要です。ForgeとNeoForgeは追加Mod不要です。"
+ "ver_d": "FabricではFabric APIも必要です。ForgeとNeoForgeは追加Mod不要です。",
+ "ver_old": "1.12.2、1.14.4、1.15.2にはまだロードストーンがありません。名前付きの旗そのものが目的地です。スニークしながらコンパスで右クリックします。"
 };
 
 I18N.hi = {
@@ -869,7 +876,7 @@ I18N.hi = {
  "g5": "झंडा बदला? उसी ब्लॉक को फिर सहेजें, अपडेट मुफ़्त है।",
  "g6": "मॉड के साथ दिक्सूचक का टिकाऊपन 128 होता है और वह ढेर में नहीं रखा जा सकता।",
  "death_t": "जहाँ मरे थे, वहाँ वापस",
- "death_d": "ईंधन स्क्रीन में रिकवरी कम्पास रखें, और “आखिरी मौत” सूची में सबसे ऊपर आ जाएगी। सुई के पीछे चलें या टेलीपोर्ट करें। पहुँचते ही वह हट जाती है।",
+ "death_d": "ईंधन स्क्रीन में रिकवरी कम्पास रखें, और “आखिरी मौत” सूची में सबसे ऊपर आ जाएगी। सुई के पीछे चलें या टेलीपोर्ट करें। पहुँचते ही वह हट जाती है। 1.12.2 से 1.18.2 तक रिकवरी कम्पास नहीं है, इसलिए मॉड खुद याद रखता है कि आप कहाँ मरे थे।",
  "srv_t": "सर्वर के लिए",
  "srv_d": "इसे सर्वर और हर खिलाड़ी के यहाँ इंस्टॉल करें। हर टेलीपोर्ट से पहले सर्वर लागत, ब्लॉक और उतरने की जगह जाँचता है।",
  "th_opt": "विकल्प",
@@ -879,5 +886,6 @@ I18N.hi = {
  "c_max": "हर दिक्सूचक में कितनी जगहें।",
  "c_rad": "झंडा ब्लॉक से कितनी दूर हो सकता है।",
  "cfg_file": "सेटिंग दुनिया के serverconfig फ़ोल्डर में हैं: Forge और NeoForge पर endercompass-server.toml, Fabric पर .properties फ़ाइल।",
- "ver_d": "Fabric पर Fabric API भी इंस्टॉल करें। Forge और NeoForge को और कुछ नहीं चाहिए।"
+ "ver_d": "Fabric पर Fabric API भी इंस्टॉल करें। Forge और NeoForge को और कुछ नहीं चाहिए।",
+ "ver_old": "1.12.2, 1.14.4 और 1.15.2 में चुंबक पत्थर अभी नहीं है: नाम वाला झंडा ही मंज़िल है। झुककर कम्पास से उस पर राइट-क्लिक करें।"
 };

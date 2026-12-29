@@ -22,7 +22,7 @@ function texts(){
   table('cfgT', [t('th_opt'), t('th_def'), t('th_range'), t('th_what')], [
     ['<code>maxAnchors</code>', '8', '1–64', esc(t('c_max'))], ['<code>bannerRadius</code>', '2', '1–8', esc(t('c_rad'))]]);
   const all = 'Forge, Fabric, NeoForge';
-  table('versT', ['Minecraft', t('th_loader'), 'Java'], [['26.4', all, '25'], ['26.3', all, '25'], ['26.2', all, '25'], ['1.21.11', all, '21'], ['1.21.1', 'NeoForge, Fabric', '21'], ['1.20.1', 'Forge, Fabric', '17']]);
+  table('versT', ['Minecraft', t('th_loader'), 'Java'], [['26.2 · 26.3 · 26.4', all, '25'], ['1.21.11', all, '21'], ['1.21.3 · 1.21.4 · 1.21.5 · 1.21.8 · 1.21.10', all, '21'], ['1.21.1', all, '21'], ['1.20.6', all, '21'], ['1.20.4', all, '17'], ['1.20.1 · 1.20.2', 'Forge, Fabric', '17'], ['1.17.1 · 1.18.2 · 1.19.2 · 1.19.3 · 1.19.4', 'Forge, Fabric', '17'], ['1.14.4 · 1.15.2 · 1.16.5', 'Forge, Fabric', '8'], ['1.12.2', 'Forge', '8']]);
   document.querySelectorAll('.cf-link').forEach(a => a.href = SITE.curseforge);
   document.querySelectorAll('.patreon-link').forEach(a => a.href = SITE.patreon);
   document.querySelector('footer .ver').textContent = 'Ender Compass Waystones v' + SITE.version;

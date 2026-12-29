@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vanilla Tweaks：バニラのアイテムがうまく連携するMinecraft MOD</title>
+<meta name="description" content="Minecraft Java版のMOD：防具の装飾に本当の効果、曲がるビーコンの光、インベントリやバンドルから働く不死のトーテム、シルクタッチで回収できるスポナーなど。新しいアイテムは追加しません。Forge、Fabric、NeoForge対応。">
+<meta property="og:title" content="The Vanilla Tweaks: Minecraft mod">
+<meta property="og:description" content="Vanilla items that finally work together: armor trims with effects, beacon beams that turn corners, totems in bundles. No new items or blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/the-vanilla-tweaks/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/the-vanilla-tweaks/ja/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/the-vanilla-tweaks/ja/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/the-vanilla-tweaks/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/the-vanilla-tweaks/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/the-vanilla-tweaks/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/the-vanilla-tweaks/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/the-vanilla-tweaks/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/the-vanilla-tweaks/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/the-vanilla-tweaks/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#combos" data-i18n="nav_combos">組み合わせ</a><a href="#trims" data-i18n="nav_trims">装飾</a><a href="#enchant" data-i18n="nav_ench">エンチャント</a><a href="#mounts" data-i18n="nav_mounts">馬</a><a href="#evolution" data-i18n="nav_evo">ワールドの進化</a><a href="#recipes" data-i18n="nav_recipes">レシピ</a><a href="#versions" data-i18n="nav_versions">バージョン</a><a href="#support" data-i18n="nav_support">応援</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">言語</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>The Vanilla Tweaks</h1>
+    <p class="sub" data-i18n="hero_lead">バニラのアイテムには、あと少しで連携できるものがあります。このMODはその最後の一歩を埋めます。新しいアイテムやブロックは一つも追加しません。</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a>
+      <a class="btn alt" href="#combos" data-i18n="cta_see">できることを見る</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">クリエイターを応援</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></p>
+    <img class="hero-shot px" src="../assets/img/banner.png" width="740" height="318" alt="Two Amethyst Clusters bending a beacon beam">
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>0</dt><dd data-i18n="stat_items">新しいアイテム・ブロック</dd></div>
+  <div><dt>18</dt><dd data-i18n="stat_trims">防具の装飾の効果</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">対応するMinecraftのバージョン</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/c-tinted.png" alt="" class="crop"></div><h3 data-i18n="f1_t">曲がるビーコン</h3><p data-i18n="f1_d">アメジストの塊で光を最大8回曲げられます。遮光ガラスで光を隠しても、ビーコンは働き続けます。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/e-armor.png" alt="" class="crop"></div><h3 data-i18n="f2_t">両立するエンチャント</h3><p data-i18n="f2_d">4種類のダメージ軽減を1つの防具に。無限と修繕、幸運とシルクタッチも同じ道具に付けられます。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/t-bundle.png" alt="" class="crop"></div><h3 data-i18n="f3_t">助けてくれるトーテム</h3><p data-i18n="f3_d">不死のトーテムはインベントリのどこにあっても働き、バンドルには4個入ります。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/h-pearl.png" alt="" class="crop"></div><h3 data-i18n="f4_t">もっと便利な馬</h3><p data-i18n="f4_d">葉を通り抜け、2人目を乗せられ、エンダーパールを投げると一緒にワープします。</p></article>
+  </div>
+  <p class="wrap note center-note" data-i18n="switch_note">ほとんどの機能は、サーバー設定で個別にオンとオフを切り替えられます。</p>
+</section>
+
+<section id="combos" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="combos_t">組み合わせ</h2>
+    <p class="lead2" data-i18n="combos_lead">手持ちの効果、エンチャント、ブロックがお互いに助け合います。</p>
+    <div class="cards" data-set="combos"></div>
+    <div class="two mt-s">
+      <figure class="shot"><img src="../assets/img/shot-tinted.jpg" width="740" height="393" alt="Beacon beam hidden above Tinted Glass" loading="lazy"><figcaption data-i18n="cap_tinted">上に遮光ガラス：光はそこで止まり、ビーコンは動き続けます。</figcaption></figure>
+      <figure class="shot"><img src="../assets/img/shot-curve.jpg" width="740" height="389" alt="Beacon beam bent by Amethyst Clusters" loading="lazy"><figcaption data-i18n="cap_curve">2つのアメジストの塊で光を門の形に曲げています。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="trims" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="trims_t">効果のある防具の装飾</h2>
+    <p class="lead2" data-i18n="trims_lead">模様は効果を、素材はボーナスを与えます。同じものを2〜3つ着けると発動し、フルセットで2段階目になります。模様と素材は別々に数えるので、組み合わせても大丈夫です。防具の上でShiftを押すと内容が見られます。</p>
+    <img class="wide px" src="../assets/img/trim-patterns.png" width="740" height="308" alt="18 armor trim patterns and their effects" loading="lazy">
+    <img class="wide px mt-s" src="../assets/img/trim-materials.png" width="740" height="266" alt="10 armor trim materials and their bonuses" loading="lazy">
+    <p class="note" data-i18n="trims_note">Minecraft 1.20.1にはフローとボルトの装飾がありません。</p>
+  </div>
+</section>
+
+<section id="enchant" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="ench_t">エンチャント</h2>
+    <p class="lead2" data-i18n="ench_lead">これまで両立しなかったエンチャントが、同じアイテムに付けられます。金床が「高価すぎます！」と表示するのは40レベルではなく100レベルからです。</p>
+    <div class="cards" data-set="ench"></div>
+    <h3 class="mt" data-i18n="grind_t">エンチャントを1つだけ外す</h3>
+    <p class="lead2" data-i18n="grind_d">アイテムを砥石に入れ、下に本を置きます。エンチャントが1つ本に移り、残りはアイテムに残ります。経験値レベルを消費します。次のものは別の本でもう一度。</p>
+    <img class="wide px" src="../assets/img/grindstone.png" width="740" height="184" alt="A Grindstone moving Efficiency V from a pickaxe to a book" loading="lazy">
+    <p class="note new" data-i18n="grind_new">バージョン1.1.3から：レベルが足りないと、本は砥石に残ります。Minecraft 1.20.1ではすでにこの仕様です。</p>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-mode.jpg" width="740" height="393" alt="Tool Mode: Fortune 3 message on screen" loading="lazy"><figcaption data-i18n="cap_mode">Vキーでツルハシを幸運とシルクタッチの間で切り替えます。</figcaption></figure>
+  </div>
+</section>
+
+<section id="totems" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="totem_t">トーテムとバンドル</h2>
+    <p class="lead2" data-i18n="totem_d">不死のトーテムはインベントリのどこにあっても助けてくれるので、手に持つ必要はありません。バンドルには最大4個入り、中に入れたままでも働きます。1回の死亡で使われるのは1個だけです。</p>
+    <div class="cards" data-set="totems"></div>
+  </div>
+</section>
+
+<section id="mounts" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="mounts_t">馬とペット</h2>
+    <p class="lead2" data-i18n="mounts_lead">ゲームにもともとあるものだけで、乗り物を便利にします。</p>
+    <div class="cards" data-set="mounts"></div>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-pets.png" width="740" height="391" alt="A tamed wolf and a horse outlined after blowing a Goat Horn" loading="lazy"><figcaption data-i18n="cap_pets">ヤギの角笛を吹くと、128ブロック以内の飼いならした動物が5秒間光ります。</figcaption></figure>
+    <h3 class="mt" data-i18n="ghast_t">ハッピーガスト</h3>
+    <ul class="list"><li data-i18n="ghast1">ヤギの角笛を持ち、ハーネスを付けた大人のハッピーガストをスニークしながら右クリックすると、自分に紐づけられます。</li><li data-i18n="ghast2">その角笛を吹くと、ガストが近くの安全な場所に来ます。読み込まれていて、同じディメンションにいて、乗客もリードもない状態である必要があります。</li><li data-i18n="ghast3">大人のハッピーガストは、乗っていてもいなくても2倍の速さで飛びます。</li></ul>
+    <p class="note" data-i18n="ghast_ver">Minecraft 1.21.11、26.2、26.3、26.4で使えます。角笛の紐づけと速さは別々に切り替えられます。</p>
+  </div>
+</section>
+
+<section id="spyglass" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="spy_t">望遠鏡</h2>
+    <p class="lead2" data-i18n="spy_d">Cキーを押している間、インベントリのどこにある望遠鏡でものぞけます。マウスホイールでズームを変えられます。Curios、Accessories、Trinketsのスロットにあるものも見つけます。</p>
+    <img class="wide px narrow" src="../assets/img/cards/s-spyglass.png" width="740" height="393" alt="A beacon seen through the Spyglass" loading="lazy">
+  </div>
+</section>
+
+<section id="evolution" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="evo_t">ワールドの進化</h2>
+    <p class="warn" data-i18n="evo_warn">この機能はゲームを難しくし、最初からオンになっています。</p>
+    <p class="lead2" data-i18n="evo_d">ワールドが古くなり、プレイヤーがこれらの節目に達するほど、敵対モブが強くなります。進行度はサーバー全体で共通です。ボスには影響しません。</p>
+    <img class="wide px" src="../assets/img/world-evolution.png" width="740" height="240" alt="The ten milestones that raise world progression" loading="lazy">
+    <div class="card scroll mt-s"><table class="stack" id="evoT"></table></div>
+    <p class="note" data-i18n="evo_cmd">オフにするには worldEvolutionEnabled = false にします。管理者は /vanillatweaks evolution status、set、add、reset を使えます。</p>
+  </div>
+</section>
+
+<section id="recipes" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">レシピ</h2>
+    <p class="lead2" data-i18n="recipes_lead">クラフトレシピがなかったバニラのアイテムに、バニラの材料で作れるレシピを追加します。</p>
+    <div class="cards" data-set="recipes"></div>
+  </div>
+</section>
+
+<section id="small" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="small_t">ちょっとした改良</h2>
+    <div class="cards" data-set="small"></div>
+    <ul class="list mt-s"><li data-i18n="small1">スロットの上でホイールを回すと、アイテムを1つずつ動かせます。Ctrl＋クリックで1つ、Ctrl＋Shift＋クリックでその種類をすべて動かします。</li><li data-i18n="small2">Bキーで、ホットバーかインベントリ全体から合う道具をゲームが選びます。左Altを押している間は止まります。</li><li data-i18n="small3">両開きのドア、トラップドア、フェンスゲートが一緒に開きます。村人と初めて取引するまでは、その村人の取引を引き直せます。</li></ul>
+  </div>
+</section>
+
+<section id="config" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">設定</h2>
+    <p class="lead2" data-i18n="cfg_d">Fabricと Forge 1.20.1は config/vanillatweaks-server.properties、-client.properties、-startup.properties を使います。そのほかの Forge と NeoForge はTOMLファイルを使います。設定は起動時に読み込まれます。主な項目：</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_tags">データパックで、ブロックタグ vanillatweaks:haste_instant_mine_blocks、vanillatweaks:heavy_mining_blocks、vanillatweaks:instant_mine_glass を使い、速く掘れるブロックや一瞬で掘れるブロックを変えられます。</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">バージョンとローダー</h2>
+    <p class="lead2" data-i18n="ver_d">クライアントとサーバーの両方に入れてください。自分のバージョンとローダーが書かれたファイルを選びます。</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="note" data-i18n="ver_120">Minecraft 1.20.1にはメイス、ボグド、トライアルチャンバー、フローとボルトの装飾がないため、それに関する機能はありません。実験的なバニラのバンドルは自動で有効になります。</p>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">ブラジル人が制作</span></p>
+    <h2 data-i18n="com_title">コミュニティと歩む個人制作</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soulは、MinecraftのModを作る個人制作者です。支えはコミュニティのみなさんです。応援が大きな力になります。</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">Patreonで応援する</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord:近日公開</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soulの全Mod</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">ブラジル人の The Steel Soul が、世界中のプレイヤーのために制作。</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">CurseForge でダウンロード</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">クリエイターを応援</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soulの全Mod</a></div>
+    <small><span data-i18n="footer_disc">Minecraft の公式製品ではありません。Mojang および Microsoft の承認を受けておらず、両社とは関係ありません。</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='ja';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

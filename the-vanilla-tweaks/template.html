@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vanilla Tweaks</title>
+<meta name="description" content="">
+<meta property="og:title" content="The Vanilla Tweaks: Minecraft mod">
+<meta property="og:description" content="Vanilla items that finally work together: armor trims with effects, beacon beams that turn corners, totems in bundles. No new items or blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/the-vanilla-tweaks/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<!--HREFLANG-->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="site.css">
+<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#combos" data-i18n="nav_combos"></a><a href="#trims" data-i18n="nav_trims"></a><a href="#enchant" data-i18n="nav_ench"></a><a href="#mounts" data-i18n="nav_mounts"></a><a href="#evolution" data-i18n="nav_evo"></a><a href="#recipes" data-i18n="nav_recipes"></a><a href="#versions" data-i18n="nav_versions"></a><a href="#support" data-i18n="nav_support"></a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></span>
+    <label class="lang"><span class="sr" data-i18n="lang"></span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>The Vanilla Tweaks</h1>
+    <p class="sub" data-i18n="hero_lead"></p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a>
+      <a class="btn alt" href="#combos" data-i18n="cta_see"></a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn"></a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></p>
+    <img class="hero-shot px" src="assets/img/banner.png" width="740" height="318" alt="Two Amethyst Clusters bending a beacon beam">
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>0</dt><dd data-i18n="stat_items"></dd></div>
+  <div><dt>18</dt><dd data-i18n="stat_trims"></dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver"></dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/cards/c-tinted.png" alt="" class="crop"></div><h3 data-i18n="f1_t"></h3><p data-i18n="f1_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/cards/e-armor.png" alt="" class="crop"></div><h3 data-i18n="f2_t"></h3><p data-i18n="f2_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/cards/t-bundle.png" alt="" class="crop"></div><h3 data-i18n="f3_t"></h3><p data-i18n="f3_d"></p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="assets/img/cards/h-pearl.png" alt="" class="crop"></div><h3 data-i18n="f4_t"></h3><p data-i18n="f4_d"></p></article>
+  </div>
+  <p class="wrap note center-note" data-i18n="switch_note"></p>
+</section>
+
+<section id="combos" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="combos_t"></h2>
+    <p class="lead2" data-i18n="combos_lead"></p>
+    <div class="cards" data-set="combos"></div>
+    <div class="two mt-s">
+      <figure class="shot"><img src="assets/img/shot-tinted.jpg" width="740" height="393" alt="Beacon beam hidden above Tinted Glass" loading="lazy"><figcaption data-i18n="cap_tinted"></figcaption></figure>
+      <figure class="shot"><img src="assets/img/shot-curve.jpg" width="740" height="389" alt="Beacon beam bent by Amethyst Clusters" loading="lazy"><figcaption data-i18n="cap_curve"></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="trims" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="trims_t"></h2>
+    <p class="lead2" data-i18n="trims_lead"></p>
+    <img class="wide px" src="assets/img/trim-patterns.png" width="740" height="308" alt="18 armor trim patterns and their effects" loading="lazy">
+    <img class="wide px mt-s" src="assets/img/trim-materials.png" width="740" height="266" alt="10 armor trim materials and their bonuses" loading="lazy">
+    <p class="note" data-i18n="trims_note"></p>
+  </div>
+</section>
+
+<section id="enchant" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="ench_t"></h2>
+    <p class="lead2" data-i18n="ench_lead"></p>
+    <div class="cards" data-set="ench"></div>
+    <h3 class="mt" data-i18n="grind_t"></h3>
+    <p class="lead2" data-i18n="grind_d"></p>
+    <img class="wide px" src="assets/img/grindstone.png" width="740" height="184" alt="A Grindstone moving Efficiency V from a pickaxe to a book" loading="lazy">
+    <p class="note new" data-i18n="grind_new"></p>
+    <figure class="shot mt-s narrow"><img src="assets/img/shot-mode.jpg" width="740" height="393" alt="Tool Mode: Fortune 3 message on screen" loading="lazy"><figcaption data-i18n="cap_mode"></figcaption></figure>
+  </div>
+</section>
+
+<section id="totems" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="totem_t"></h2>
+    <p class="lead2" data-i18n="totem_d"></p>
+    <div class="cards" data-set="totems"></div>
+  </div>
+</section>
+
+<section id="mounts" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="mounts_t"></h2>
+    <p class="lead2" data-i18n="mounts_lead"></p>
+    <div class="cards" data-set="mounts"></div>
+    <figure class="shot mt-s narrow"><img src="assets/img/shot-pets.png" width="740" height="391" alt="A tamed wolf and a horse outlined after blowing a Goat Horn" loading="lazy"><figcaption data-i18n="cap_pets"></figcaption></figure>
+    <h3 class="mt" data-i18n="ghast_t"></h3>
+    <ul class="list"><li data-i18n="ghast1"></li><li data-i18n="ghast2"></li><li data-i18n="ghast3"></li></ul>
+    <p class="note" data-i18n="ghast_ver"></p>
+  </div>
+</section>
+
+<section id="spyglass" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="spy_t"></h2>
+    <p class="lead2" data-i18n="spy_d"></p>
+    <img class="wide px narrow" src="assets/img/cards/s-spyglass.png" width="740" height="393" alt="A beacon seen through the Spyglass" loading="lazy">
+  </div>
+</section>
+
+<section id="evolution" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="evo_t"></h2>
+    <p class="warn" data-i18n="evo_warn"></p>
+    <p class="lead2" data-i18n="evo_d"></p>
+    <img class="wide px" src="assets/img/world-evolution.png" width="740" height="240" alt="The ten milestones that raise world progression" loading="lazy">
+    <div class="card scroll mt-s"><table class="stack" id="evoT"></table></div>
+    <p class="note" data-i18n="evo_cmd"></p>
+  </div>
+</section>
+
+<section id="recipes" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t"></h2>
+    <p class="lead2" data-i18n="recipes_lead"></p>
+    <div class="cards" data-set="recipes"></div>
+  </div>
+</section>
+
+<section id="small" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="small_t"></h2>
+    <div class="cards" data-set="small"></div>
+    <ul class="list mt-s"><li data-i18n="small1"></li><li data-i18n="small2"></li><li data-i18n="small3"></li></ul>
+  </div>
+</section>
+
+<section id="config" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t"></h2>
+    <p class="lead2" data-i18n="cfg_d"></p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_tags"></p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t"></h2>
+    <p class="lead2" data-i18n="ver_d"></p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="note" data-i18n="ver_120"></p>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by"></span></p>
+    <h2 data-i18n="com_title"></h2>
+    <p class="lead2" data-i18n="com_text"></p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon"></a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord"></span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot"></span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download"></a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn"></a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods"></a></div>
+    <small><span data-i18n="footer_disc"></span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

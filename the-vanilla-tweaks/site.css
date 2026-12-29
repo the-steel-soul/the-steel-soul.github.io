@@ -1,0 +1,25 @@
+/* The Vanilla Tweaks additions on top of the shared style.css */
+:root{--bg:#1c2416;--faixa:#26301d;--mut:#c9d6b4;--line:#4d6237}
+.card{background:#151c10}.sec.dark .card{background:#1b2414}
+.community{background:radial-gradient(ellipse at top,#3d5a26 0%,var(--faixa) 70%)}
+.capa{background-position:50% 100%;padding-bottom:30px}
+.capa .sub{display:inline-block;background:#000a;padding:10px 16px;color:#fff}
+.capa .br{background:#000a;display:inline-flex!important;padding:6px 12px}
+.hero-shot{display:block;width:min(100%,740px);height:auto;margin:26px auto 0;border:4px solid;border-color:#fff #555 #555 #fff;box-shadow:0 10px 0 #0005}
+.com-in{text-align:center}.com-in .lead2{margin-left:auto;margin-right:auto}
+.com-in .br{display:flex;gap:10px;justify-content:center;align-items:center;margin-bottom:12px}
+.feat .ico{width:100%;height:auto;aspect-ratio:auto;padding:4px;margin-bottom:12px;background:none;border:0}
+.feat .ico img.crop{width:100%;height:auto;max-width:280px}
+.center-note{text-align:center;margin-top:20px}
+.cards{display:grid;gap:14px;margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.cards img{width:100%;height:auto;display:block}
+.wide{display:block;width:min(100%,740px);height:auto;margin-top:18px}
+.narrow{max-width:740px}
+.shot{margin:0}.shot img{display:block;width:100%;height:auto;border:4px solid;border-color:#fff #555 #555 #fff}
+.shot figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.two.mt-s{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.warn{display:inline-block;margin-top:14px;background:#5a1d14;border:3px solid #b5432f;color:#ffe3dc;padding:10px 14px;font-weight:500}
+.note.new{color:var(--xp)}
+.list{margin-top:12px}
+.stack code{background:#0006;padding:1px 5px}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}

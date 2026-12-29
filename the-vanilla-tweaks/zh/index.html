@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vanilla Tweaks：让原版 Minecraft 物品协同工作</title>
+<meta name="description" content="Minecraft Java 版模组：盔甲纹饰带来真正的效果，信标光束可以转弯，图腾在背包和收纳袋里也能生效，精准采集可以取下刷怪笼，还有更多。不添加新物品。支持 Forge、Fabric 和 NeoForge。">
+<meta property="og:title" content="The Vanilla Tweaks: Minecraft mod">
+<meta property="og:description" content="Vanilla items that finally work together: armor trims with effects, beacon beams that turn corners, totems in bundles. No new items or blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/the-vanilla-tweaks/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/the-vanilla-tweaks/zh/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/the-vanilla-tweaks/zh/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/the-vanilla-tweaks/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/the-vanilla-tweaks/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/the-vanilla-tweaks/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/the-vanilla-tweaks/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/the-vanilla-tweaks/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/the-vanilla-tweaks/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/the-vanilla-tweaks/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#combos" data-i18n="nav_combos">组合</a><a href="#trims" data-i18n="nav_trims">纹饰</a><a href="#enchant" data-i18n="nav_ench">附魔</a><a href="#mounts" data-i18n="nav_mounts">马匹</a><a href="#evolution" data-i18n="nav_evo">世界进化</a><a href="#recipes" data-i18n="nav_recipes">配方</a><a href="#versions" data-i18n="nav_versions">版本</a><a href="#support" data-i18n="nav_support">支持</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">语言</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>The Vanilla Tweaks</h1>
+    <p class="sub" data-i18n="hero_lead">有些原版物品差一点就能配合使用。这个模组补上了最后一步，而且不添加任何新物品或新方块。</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a>
+      <a class="btn alt" href="#combos" data-i18n="cta_see">看看它能做什么</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">支持作者</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <img class="hero-shot px" src="../assets/img/banner.png" width="740" height="318" alt="Two Amethyst Clusters bending a beacon beam">
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>0</dt><dd data-i18n="stat_items">新物品或方块</dd></div>
+  <div><dt>18</dt><dd data-i18n="stat_trims">盔甲纹饰效果</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">Minecraft 版本</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/c-tinted.png" alt="" class="crop"></div><h3 data-i18n="f1_t">会转弯的信标</h3><p data-i18n="f1_d">紫水晶簇最多可以让光束转弯 8 次。遮光玻璃能把光束藏起来，信标照样生效。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/e-armor.png" alt="" class="crop"></div><h3 data-i18n="f2_t">能共存的附魔</h3><p data-i18n="f2_d">四种保护在同一件装备上，无限与经验修补共存，时运和精准采集在同一把工具上。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/t-bundle.png" alt="" class="crop"></div><h3 data-i18n="f3_t">会救你的图腾</h3><p data-i18n="f3_d">不死图腾放在背包任意格子都能生效，一个收纳袋可以装 4 个。</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/h-pearl.png" alt="" class="crop"></div><h3 data-i18n="f4_t">更好的马</h3><p data-i18n="f4_d">马可以穿过树叶，能多载一名骑手，你扔末影珍珠时它也会一起传送。</p></article>
+  </div>
+  <p class="wrap note center-note" data-i18n="switch_note">几乎每项功能都在服务器配置里有单独的开关。</p>
+</section>
+
+<section id="combos" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="combos_t">组合</h2>
+    <p class="lead2" data-i18n="combos_lead">你已有的效果、附魔和方块，现在可以互相配合。</p>
+    <div class="cards" data-set="combos"></div>
+    <div class="two mt-s">
+      <figure class="shot"><img src="../assets/img/shot-tinted.jpg" width="740" height="393" alt="Beacon beam hidden above Tinted Glass" loading="lazy"><figcaption data-i18n="cap_tinted">上方放遮光玻璃：光束在那里停止，信标继续工作。</figcaption></figure>
+      <figure class="shot"><img src="../assets/img/shot-curve.jpg" width="740" height="389" alt="Beacon beam bent by Amethyst Clusters" loading="lazy"><figcaption data-i18n="cap_curve">两个紫水晶簇把光束弯成一道门。</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="trims" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="trims_t">带效果的盔甲纹饰</h2>
+    <p class="lead2" data-i18n="trims_lead">纹样给出效果，材料给出加成。两到三件相同的部件就能启用，整套给出第二档数值。纹样和材料分开计算，可以混搭。按住 Shift 查看部件的作用。</p>
+    <img class="wide px" src="../assets/img/trim-patterns.png" width="740" height="308" alt="18 armor trim patterns and their effects" loading="lazy">
+    <img class="wide px mt-s" src="../assets/img/trim-materials.png" width="740" height="266" alt="10 armor trim materials and their bonuses" loading="lazy">
+    <p class="note" data-i18n="trims_note">Minecraft 1.20.1 没有涡流和镶铆纹饰。</p>
+  </div>
+</section>
+
+<section id="enchant" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="ench_t">附魔</h2>
+    <p class="lead2" data-i18n="ench_lead">原本互相冲突的附魔，现在可以放在同一件物品上。铁砧要到 100 级才会显示“过于昂贵！”，不再是 40 级。</p>
+    <div class="cards" data-set="ench"></div>
+    <h3 class="mt" data-i18n="grind_t">取下一个附魔</h3>
+    <p class="lead2" data-i18n="grind_d">把物品放进砂轮，下面放一本书。一个附魔会转到书上，其余的留在物品上。需要消耗经验等级。再放一本书可以取下一个。</p>
+    <img class="wide px" src="../assets/img/grindstone.png" width="740" height="184" alt="A Grindstone moving Efficiency V from a pickaxe to a book" loading="lazy">
+    <p class="note new" data-i18n="grind_new">从 1.1.3 版开始：等级不够时，书会留在砂轮里。在 Minecraft 1.20.1 上已经是这样。</p>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-mode.jpg" width="740" height="393" alt="Tool Mode: Fortune 3 message on screen" loading="lazy"><figcaption data-i18n="cap_mode">按 V 让镐子在时运和精准采集之间切换。</figcaption></figure>
+  </div>
+</section>
+
+<section id="totems" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="totem_t">图腾和收纳袋</h2>
+    <p class="lead2" data-i18n="totem_d">不死图腾放在背包任意格子都能救你，不用拿在手上。一个收纳袋最多装 4 个图腾，放在里面也能生效。每次死亡只消耗一个。</p>
+    <div class="cards" data-set="totems"></div>
+  </div>
+</section>
+
+<section id="mounts" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="mounts_t">马匹和宠物</h2>
+    <p class="lead2" data-i18n="mounts_lead">只用游戏已有内容来改进坐骑。</p>
+    <div class="cards" data-set="mounts"></div>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-pets.png" width="740" height="391" alt="A tamed wolf and a horse outlined after blowing a Goat Horn" loading="lazy"><figcaption data-i18n="cap_pets">吹响山羊角，128 格内你驯服的动物会发光 5 秒。</figcaption></figure>
+    <h3 class="mt" data-i18n="ghast_t">快乐恶魂</h3>
+    <ul class="list"><li data-i18n="ghast1">手拿山羊角，潜行并右键点击一只戴着挽具的成年快乐恶魂，就能把它绑定给你。</li><li data-i18n="ghast2">吹响这只角，恶魂会来到你附近的安全位置。它必须已加载、在同一维度、没有乘客也没有拴绳。</li><li data-i18n="ghast3">成年快乐恶魂的飞行和移动速度翻倍，有没有人骑都一样。</li></ul>
+    <p class="note" data-i18n="ghast_ver">适用于 Minecraft 1.21.11、26.2、26.3 和 26.4。角的绑定和速度各有独立开关。</p>
+  </div>
+</section>
+
+<section id="spyglass" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="spy_t">望远镜</h2>
+    <p class="lead2" data-i18n="spy_d">按住 C，就能用背包里任意位置的望远镜观察。鼠标滚轮调整缩放。也能找到 Curios、Accessories 或 Trinkets 栏位里的望远镜。</p>
+    <img class="wide px narrow" src="../assets/img/cards/s-spyglass.png" width="740" height="393" alt="A beacon seen through the Spyglass" loading="lazy">
+  </div>
+</section>
+
+<section id="evolution" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="evo_t">世界进化</h2>
+    <p class="warn" data-i18n="evo_warn">这项功能会让游戏更难，并且默认开启。</p>
+    <p class="lead2" data-i18n="evo_d">随着世界变老、玩家达成这些里程碑，敌对生物会越来越强。整个服务器共享进度。首领不受影响。</p>
+    <img class="wide px" src="../assets/img/world-evolution.png" width="740" height="240" alt="The ten milestones that raise world progression" loading="lazy">
+    <div class="card scroll mt-s"><table class="stack" id="evoT"></table></div>
+    <p class="note" data-i18n="evo_cmd">要关闭它，把 worldEvolutionEnabled 设为 false。管理员可以使用 /vanillatweaks evolution status、set、add 和 reset。</p>
+  </div>
+</section>
+
+<section id="recipes" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">配方</h2>
+    <p class="lead2" data-i18n="recipes_lead">原本没有合成配方的原版物品，现在可以用原版材料合成。</p>
+    <div class="cards" data-set="recipes"></div>
+  </div>
+</section>
+
+<section id="small" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="small_t">小改进</h2>
+    <div class="cards" data-set="small"></div>
+    <ul class="list mt-s"><li data-i18n="small1">在格子上滚动鼠标可以一个一个移动物品。Ctrl + 点击移动一个，Ctrl + Shift + 点击移动该物品的全部。</li><li data-i18n="small2">按 B 让游戏从快捷栏或整个背包里挑选合适的工具。按住左 Alt 暂停。</li><li data-i18n="small3">双开门、活板门和栅栏门会一起打开。在你第一次和某个村民交易之前，可以重新刷新他的交易。</li></ul>
+  </div>
+</section>
+
+<section id="config" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">配置</h2>
+    <p class="lead2" data-i18n="cfg_d">Fabric 和 Forge 1.20.1 使用 config/vanillatweaks-server.properties、-client.properties 和 -startup.properties。其他 Forge 和 NeoForge 版本使用 TOML 文件。设置在启动时加载。部分选项：</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_tags">数据包可以用方块标签 vanillatweaks:haste_instant_mine_blocks、vanillatweaks:heavy_mining_blocks 和 vanillatweaks:instant_mine_glass 修改哪些方块挖得更快或瞬间挖掉。</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">版本与加载器</h2>
+    <p class="lead2" data-i18n="ver_d">客户端和服务器都要安装。请选择写着你的确切版本和加载器的文件。</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="note" data-i18n="ver_120">Minecraft 1.20.1 没有重锤、沼骸、试炼密室以及涡流和镶铆纹饰，因此没有相关功能。原版的实验性收纳袋会自动开启。</p>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">由一位巴西人制作</span></p>
+    <h2 data-i18n="com_title">独立作者，与社区同行</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soul 是一位独立的 Minecraft 模组作者。我们依靠社区，你的每一份支持都意义重大。</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">在 Patreon 上支持</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord：即将开放</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul 的全部模组</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">由巴西人 The Steel Soul 为全世界的玩家制作。</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">在 CurseForge 下载</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">支持作者</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">The Steel Soul 的全部模组</a></div>
+    <small><span data-i18n="footer_disc">非 Minecraft 官方产品。未经 Mojang 或 Microsoft 批准，也与其无关。</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='zh';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

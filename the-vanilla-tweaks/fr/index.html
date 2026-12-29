@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vanilla Tweaks : des objets Minecraft vanilla qui fonctionnent ensemble</title>
+<meta name="description" content="Mod Minecraft Java : ornements d&#x27;armure avec de vrais effets, faisceau de balise qui tourne, totems actifs depuis l&#x27;inventaire et les sacs, générateurs récupérables avec Toucher de soie, et plus. Aucun nouvel objet. Forge, Fabric et NeoForge.">
+<meta property="og:title" content="The Vanilla Tweaks: Minecraft mod">
+<meta property="og:description" content="Vanilla items that finally work together: armor trims with effects, beacon beams that turn corners, totems in bundles. No new items or blocks. Made by a Brazilian.">
+<meta property="og:image" content="https://the-steel-soul.github.io/the-vanilla-tweaks/assets/og.jpg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-steel-soul.github.io/the-vanilla-tweaks/fr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="canonical" href="https://the-steel-soul.github.io/the-vanilla-tweaks/fr/">
+<link rel="alternate" hreflang="en" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="alternate" hreflang="pt-BR" href="https://the-steel-soul.github.io/the-vanilla-tweaks/pt/">
+<link rel="alternate" hreflang="es" href="https://the-steel-soul.github.io/the-vanilla-tweaks/es/">
+<link rel="alternate" hreflang="zh-CN" href="https://the-steel-soul.github.io/the-vanilla-tweaks/zh/">
+<link rel="alternate" hreflang="de" href="https://the-steel-soul.github.io/the-vanilla-tweaks/de/">
+<link rel="alternate" hreflang="fr" href="https://the-steel-soul.github.io/the-vanilla-tweaks/fr/">
+<link rel="alternate" hreflang="ja" href="https://the-steel-soul.github.io/the-vanilla-tweaks/ja/">
+<link rel="alternate" hreflang="hi" href="https://the-steel-soul.github.io/the-vanilla-tweaks/hi/">
+<link rel="alternate" hreflang="x-default" href="https://the-steel-soul.github.io/the-vanilla-tweaks/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../site.css">
+<script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
+</head>
+<body>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap top-in">
+    <div class="menu">
+      <a href="#combos" data-i18n="nav_combos">Combinaisons</a><a href="#trims" data-i18n="nav_trims">Ornements</a><a href="#enchant" data-i18n="nav_ench">Enchantements</a><a href="#mounts" data-i18n="nav_mounts">Chevaux</a><a href="#evolution" data-i18n="nav_evo">Évolution du monde</a><a href="#recipes" data-i18n="nav_recipes">Recettes</a><a href="#versions" data-i18n="nav_versions">Versions</a><a href="#support" data-i18n="nav_support">Soutenir</a>
+    </div>
+    <span class="br-top"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Créé par un Brésilien</span></span>
+    <label class="lang"><span class="sr" data-i18n="lang">Langue</span><select id="langSel" aria-label="Language"></select></label>
+  </div>
+</nav>
+
+<main id="top">
+<header class="capa">
+  <div class="wrap">
+    <h1>The Vanilla Tweaks</h1>
+    <p class="sub" data-i18n="hero_lead">Certains objets vanilla fonctionnent presque ensemble. Ce mod finit le travail, sans ajouter un seul objet ni bloc.</p>
+    <div class="row">
+      <a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Télécharger sur CurseForge</a>
+      <a class="btn alt" href="#combos" data-i18n="cta_see">Voir ce qu'il fait</a>
+      <a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">Soutenir le créateur</a>
+    </div>
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Créé par un Brésilien</span></p>
+    <img class="hero-shot px" src="../assets/img/banner.png" width="740" height="318" alt="Two Amethyst Clusters bending a beacon beam">
+  </div>
+</header>
+<div class="topo"><div class="wrap"><dl class="stats">
+  <div><dt>0</dt><dd data-i18n="stat_items">nouveaux objets ou blocs</dd></div>
+  <div><dt>18</dt><dd data-i18n="stat_trims">effets d'ornements d'armure</dd></div>
+  <div><dt>1.20.1 → 26.4</dt><dd data-i18n="stat_ver">versions de Minecraft</dd></div>
+</dl></div></div>
+
+<section id="features" class="sec">
+  <div class="wrap grid4">
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/c-tinted.png" alt="" class="crop"></div><h3 data-i18n="f1_t">Des balises qui tournent</h3><p data-i18n="f1_d">Les amas d'améthyste font tourner le faisceau jusqu'à 8 fois. Le verre teinté le cache et la balise reste active.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/e-armor.png" alt="" class="crop"></div><h3 data-i18n="f2_t">Des enchantements qui s'additionnent</h3><p data-i18n="f2_d">Les quatre Protections sur une pièce, Infinité avec Raccommodage, Fortune et Toucher de soie sur le même outil.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/t-bundle.png" alt="" class="crop"></div><h3 data-i18n="f3_t">Des totems qui vous sauvent</h3><p data-i18n="f3_d">Le totem d'immortalité marche depuis n'importe quel emplacement de l'inventaire, et un sac en contient 4.</p></article>
+    <article class="feat gui reveal"><div class="ico cel"><img src="../assets/img/cards/h-pearl.png" alt="" class="crop"></div><h3 data-i18n="f4_t">De meilleurs chevaux</h3><p data-i18n="f4_d">Ils traversent les feuillages, portent un second cavalier et vous suivent quand vous lancez une perle de l'Ender.</p></article>
+  </div>
+  <p class="wrap note center-note" data-i18n="switch_note">Presque chaque fonction a son propre interrupteur dans la configuration du serveur.</p>
+</section>
+
+<section id="combos" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="combos_t">Combinaisons</h2>
+    <p class="lead2" data-i18n="combos_lead">Les effets, enchantements et blocs que vous avez déjà s'entraident désormais.</p>
+    <div class="cards" data-set="combos"></div>
+    <div class="two mt-s">
+      <figure class="shot"><img src="../assets/img/shot-tinted.jpg" width="740" height="393" alt="Beacon beam hidden above Tinted Glass" loading="lazy"><figcaption data-i18n="cap_tinted">Verre teinté au-dessus : le faisceau s'y arrête et la balise continue de fonctionner.</figcaption></figure>
+      <figure class="shot"><img src="../assets/img/shot-curve.jpg" width="740" height="389" alt="Beacon beam bent by Amethyst Clusters" loading="lazy"><figcaption data-i18n="cap_curve">Deux amas d'améthyste plient le faisceau en arche.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="trims" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="trims_t">Ornements d'armure avec effets</h2>
+    <p class="lead2" data-i18n="trims_lead">Le motif donne un effet et le matériau donne un bonus. Deux ou trois pièces identiques l'activent, et l'ensemble complet donne la seconde valeur. Motifs et matériaux comptent séparément, vous pouvez donc les mélanger. Maintenez Maj sur une pièce pour voir ce qu'elle fait.</p>
+    <img class="wide px" src="../assets/img/trim-patterns.png" width="740" height="308" alt="18 armor trim patterns and their effects" loading="lazy">
+    <img class="wide px mt-s" src="../assets/img/trim-materials.png" width="740" height="266" alt="10 armor trim materials and their bonuses" loading="lazy">
+    <p class="note" data-i18n="trims_note">Minecraft 1.20.1 n'a pas les ornements Flow et Bolt.</p>
+  </div>
+</section>
+
+<section id="enchant" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="ench_t">Enchantements</h2>
+    <p class="lead2" data-i18n="ench_lead">Les enchantements qui s'excluaient tiennent maintenant sur le même objet. L'enclume n'affiche « Trop cher ! » qu'à 100 niveaux au lieu de 40.</p>
+    <div class="cards" data-set="ench"></div>
+    <h3 class="mt" data-i18n="grind_t">Retirer un enchantement</h3>
+    <p class="lead2" data-i18n="grind_d">Placez l'objet dans une meule avec un livre en dessous. Un enchantement passe sur le livre et le reste reste sur l'objet. Cela coûte des niveaux d'expérience. Recommencez avec un autre livre pour le suivant.</p>
+    <img class="wide px" src="../assets/img/grindstone.png" width="740" height="184" alt="A Grindstone moving Efficiency V from a pickaxe to a book" loading="lazy">
+    <p class="note new" data-i18n="grind_new">À partir de la version 1.1.3 : sans les niveaux, le livre reste dans la meule. Sur Minecraft 1.20.1, c'est déjà le cas.</p>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-mode.jpg" width="740" height="393" alt="Tool Mode: Fortune 3 message on screen" loading="lazy"><figcaption data-i18n="cap_mode">Appuyez sur V pour passer la pioche de Fortune à Toucher de soie.</figcaption></figure>
+  </div>
+</section>
+
+<section id="totems" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="totem_t">Totems et sacs</h2>
+    <p class="lead2" data-i18n="totem_d">Le totem d'immortalité vous sauve depuis n'importe quel emplacement de l'inventaire, inutile de le tenir. Un sac contient jusqu'à 4 totems, qui fonctionnent aussi depuis le sac. Un seul est utilisé par mort.</p>
+    <div class="cards" data-set="totems"></div>
+  </div>
+</section>
+
+<section id="mounts" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="mounts_t">Chevaux et animaux</h2>
+    <p class="lead2" data-i18n="mounts_lead">Des améliorations de monture avec ce que le jeu a déjà.</p>
+    <div class="cards" data-set="mounts"></div>
+    <figure class="shot mt-s narrow"><img src="../assets/img/shot-pets.png" width="740" height="391" alt="A tamed wolf and a horse outlined after blowing a Goat Horn" loading="lazy"><figcaption data-i18n="cap_pets">Soufflez dans une corne de chèvre et vos animaux apprivoisés à 128 blocs brillent pendant 5 secondes.</figcaption></figure>
+    <h3 class="mt" data-i18n="ghast_t">Ghasts joyeux</h3>
+    <ul class="list"><li data-i18n="ghast1">Accroupi, faites un clic droit sur un ghast joyeux adulte équipé d'un harnais, une corne de chèvre en main, pour le lier à vous.</li><li data-i18n="ghast2">Soufflez dans cette corne et le ghast vient à un endroit sûr près de vous. Il doit être chargé, dans votre dimension, sans passager ni laisse.</li><li data-i18n="ghast3">Les ghasts joyeux adultes volent et se déplacent deux fois plus vite, montés ou non.</li></ul>
+    <p class="note" data-i18n="ghast_ver">Disponible sur Minecraft 1.21.11, 26.2, 26.3 et 26.4. Le lien de la corne et la vitesse ont des interrupteurs séparés.</p>
+  </div>
+</section>
+
+<section id="spyglass" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="spy_t">Longue-vue</h2>
+    <p class="lead2" data-i18n="spy_d">Maintenez C pour regarder dans une longue-vue placée n'importe où dans l'inventaire. La molette change le zoom. Elle la trouve aussi dans un emplacement Curios, Accessories ou Trinkets.</p>
+    <img class="wide px narrow" src="../assets/img/cards/s-spyglass.png" width="740" height="393" alt="A beacon seen through the Spyglass" loading="lazy">
+  </div>
+</section>
+
+<section id="evolution" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="evo_t">Évolution du monde</h2>
+    <p class="warn" data-i18n="evo_warn">Celle-ci rend le jeu plus difficile, et elle est activée par défaut.</p>
+    <p class="lead2" data-i18n="evo_d">Les monstres deviennent plus forts à mesure que le monde vieillit et que les joueurs atteignent ces étapes. La progression est partagée par tout le serveur. Les boss ne changent pas.</p>
+    <img class="wide px" src="../assets/img/world-evolution.png" width="740" height="240" alt="The ten milestones that raise world progression" loading="lazy">
+    <div class="card scroll mt-s"><table class="stack" id="evoT"></table></div>
+    <p class="note" data-i18n="evo_cmd">Pour la désactiver, mettez worldEvolutionEnabled = false. Les opérateurs peuvent utiliser /vanillatweaks evolution status, set, add et reset.</p>
+  </div>
+</section>
+
+<section id="recipes" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="recipes_t">Recettes</h2>
+    <p class="lead2" data-i18n="recipes_lead">Des objets vanilla sans recette en ont maintenant une, avec des ingrédients vanilla.</p>
+    <div class="cards" data-set="recipes"></div>
+  </div>
+</section>
+
+<section id="small" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="small_t">Petits plus</h2>
+    <div class="cards" data-set="small"></div>
+    <ul class="list mt-s"><li data-i18n="small1">Faites tourner la molette sur un emplacement pour déplacer les objets un par un. Ctrl + clic en déplace un, Ctrl + Maj + clic déplace tous ceux de ce type.</li><li data-i18n="small2">Appuyez sur B pour que le jeu choisisse le bon outil, dans la barre d'action ou dans tout l'inventaire. Maintenez Alt gauche pour le mettre en pause.</li><li data-i18n="small3">Les doubles portes, trappes et portillons s'ouvrent ensemble. Les échanges d'un villageois peuvent être retirés au sort jusqu'à votre premier échange avec lui.</li></ul>
+  </div>
+</section>
+
+<section id="config" class="sec">
+  <div class="wrap">
+    <h2 data-i18n="cfg_t">Configuration</h2>
+    <p class="lead2" data-i18n="cfg_d">Fabric et Forge 1.20.1 utilisent config/vanillatweaks-server.properties, -client.properties et -startup.properties. Les autres versions Forge et NeoForge utilisent des fichiers TOML. Les réglages sont chargés au démarrage. Quelques options :</p>
+    <div class="card scroll"><table class="stack" id="cfgT"></table></div>
+    <p class="note" data-i18n="cfg_tags">Les datapacks peuvent changer les blocs minés plus vite ou instantanément avec les tags vanillatweaks:haste_instant_mine_blocks, vanillatweaks:heavy_mining_blocks et vanillatweaks:instant_mine_glass.</p>
+  </div>
+</section>
+
+<section id="versions" class="sec dark">
+  <div class="wrap">
+    <h2 data-i18n="versions_t">Versions et loaders</h2>
+    <p class="lead2" data-i18n="ver_d">Installez-le sur le client et sur le serveur. Choisissez le fichier qui indique votre version et votre loader.</p>
+    <div class="card scroll"><table class="stack" id="versT"></table></div>
+    <p class="note" data-i18n="ver_120">Minecraft 1.20.1 n'a ni masse, ni Bogged, ni chambres d'épreuve, ni ornements Flow et Bolt : ces fonctions n'y sont donc pas. Le sac expérimental vanilla est activé automatiquement.</p>
+    <p class="mt-s"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Télécharger sur CurseForge</a></p>
+  </div>
+</section>
+
+<!-- COMMUNITY (shared by every The Steel Soul site) -->
+<section id="support" class="sec community">
+  <div class="wrap com-in">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="made_by">Créé par un Brésilien</span></p>
+    <h2 data-i18n="com_title">Un créateur indépendant, avec la communauté</h2>
+    <p class="lead2" data-i18n="com_text">The Steel Soul est un créateur indépendant de mods Minecraft. Nous comptons sur la communauté, et votre soutien change tout.</p>
+    <div class="row center">
+      <a class="btn gold patreon-link" target="_blank" rel="noopener" data-i18n="com_patreon">Soutenir sur Patreon</a>
+      <span class="btn alt disabled" aria-disabled="true" data-i18n="com_discord">Discord : bientôt</span>
+      <a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">Tous les mods de The Steel Soul</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="br"><svg width="30" height="21" viewBox="0 0 30 21" aria-hidden="true"><path fill="#009b3a" d="M0 0h30v21H0z"/><path fill="#fedf00" d="M15 2l12 8.5-12 8.5L3 10.5z"/><circle cx="15" cy="10.5" r="4.6" fill="#002776"/><path d="M10.7 9.6c3-.6 6.3.4 8.5 2.7" fill="none" stroke="#fff" stroke-width=".9"/></svg><span data-i18n="foot">Créé par un Brésilien, The Steel Soul, pour les joueurs du monde entier.</span></p>
+    <div class="row"><a class="btn cf-link" target="_blank" rel="noopener" data-i18n="cta_download">Télécharger sur CurseForge</a><a class="btn alt patreon-link" target="_blank" rel="noopener" data-i18n="support_btn">Soutenir le créateur</a><a class="btn alt" href="https://the-steel-soul.github.io/" data-i18n="com_allmods">Tous les mods de The Steel Soul</a></div>
+    <small><span data-i18n="footer_disc">Produit non officiel de Minecraft. Non approuvé par Mojang ou Microsoft et sans lien avec eux.</span> <span class="ver"></span></small>
+  </div>
+</footer>
+
+<script>window.FIXED_LANG='fr';window.SITE_BASE='../';</script>
+<script src="../config.js"></script>
+<script src="../i18n.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

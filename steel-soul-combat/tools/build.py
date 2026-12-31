@@ -3,7 +3,7 @@ Texts: tools/texts.py. Shared community texts: ../kit/community.json."""
 import html, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from texts import *
-V=4  # raise when images, css, js or data change
+V=5  # raise when images, css, js or data change
 SITE="https://the-steel-soul.github.io/steel-soul-combat/"
 com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
 for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]
@@ -31,12 +31,14 @@ def page(l):
     def view(i_,L_,boss):
         tb=''.join(f'<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-model="{x[0]}">{t(x[1]) if boss else w(x[1])}</button>' for n,x in enumerate(L_))
         inf=''.join((f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{t(x[1])}</h3><p class="big3">{str(x[2]).replace(".","," if l in ("pt","es","de","fr") else ".")} {t("q_h")} · {w(x[3])}</p><p>{t(x[1]+"d")}</p></div>' if boss else f'<div data-info="{x[0]}"{" hidden" if n else ""}><h3>{w(x[1])}</h3><p>{t(x[2])}</p></div>') for n,x in enumerate(L_))
-        md=''.join(f'<button type="button" class="btn alt sm" data-mode="{k}"{h_}>{tx}</button>' for k,tx,h_ in (('idle',t('q_idle'),''),('walk',t('q_walk'),''),('power','The Last Standing',''),('throw',t('q_throw'),' hidden'))) if boss else ''
+        md=''.join(f'<button type="button" class="btn alt sm" data-mode="{k}"{h_}>{tx}</button>' for k,tx,h_ in (('idle',t('q_idle'),''),('walk',t('q_walk'),''),('a1',t('q_a1'),''),('a2',t('q_a2'),''),('throw',t('q_throw'),' hidden'),('hunt',t('q_hunt'),' hidden'),('huntp',t('q_huntp'),' hidden'),('power','The Last Standing',''),('phase',t('q_phase'),''),('death',t('q_death'),''))) if boss else ''
         pw=html.escape(json.dumps({x[0]:x[4] for x in L_})) if boss else ''
         return f'<div class="view3" id="{i_}" data-power="{pw}"><div class="tabs">{tb}</div><div class="v3"><canvas aria-label="3D" role="img"></canvas><div class="v3i">{inf}<div class="tabs modes">{md}</div></div></div></div>'
     dodge=''.join(f'<tr><td>{w(k)}</td><td><strong>{v}%</strong></td></tr>' for k,v in(('knuckles',12),('dual_katars',12),('dual_tonfas',10),('combat_gauntlets',8)))
-    man=''.join(f'<figure><canvas data-man="{n}" width="32" height="32"></canvas><figcaption>{t(k)}</figcaption></figure>' for n,k in enumerate(('m1','m2','m3')))
-    txt=json.dumps(dict(arms={k:v[i] for k,v in A.items()},mat={k:v[i] for k,v in MAT.items()},part={k:T['p_'+k][i] for k in'HDCSWF'},fam=[T['f_'+k][i] for k in('blade','axe','heavy','pole','fist','royal')],s=[T[k][i] for k in('s_dmg','s_spd','s_rch','s_pen')],iron=T['s_iron'][i],neth=T['s_neth'][i],royal=T['s_royal'][i],comma=l in('pt','es','de','fr')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    man='<canvas data-man="0" width="32" height="32"></canvas>'
+    ELS=(('nenhum','mv_n'),('fogo','g1'),('gelo','g2'),('vento','g3'),('eco','g4'),('veneno','g5'),('vazio','g6'),('raio','g7'))
+    mvs=f'''<div class="view3" id="moves3"><div class="tabs"><button type="button" class="btn alt sm" data-g="weapons">{t("n_arms")}</button><button type="button" class="btn alt sm" data-g="seals">{t("n_seal")}</button><button type="button" class="btn alt sm" data-g="royal">{t("n_royal")}</button></div><div class="v3"><canvas aria-label="3D" role="img"></canvas><div class="v3i"><div class="pick"><button type="button" class="btn alt sm" data-step="-1" aria-label="{t("mv_p")}">&lt;</button><label><span class="sr">{t("n_mv")}</span><select></select></label><button type="button" class="btn alt sm" data-step="1" aria-label="{t("mv_x")}">&gt;</button></div><h3></h3><p class="mvd"></p><div class="tabs modes els2">{"".join(f"""<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-el="{e}">{t(k)}</button>""" for n,(e,k) in enumerate(ELS))}</div></div></div></div>'''
+    txt=json.dumps(dict(arms={k:v[i] for k,v in A.items()},mat={k:v[i] for k,v in MAT.items()},part={k:T['p_'+k][i] for k in'HDCSWF'},fam=[T['f_'+k][i] for k in('blade','axe','heavy','pole','fist','royal')],s=[T[k][i] for k in('s_dmg','s_spd','s_rch','s_pen')],iron=T['s_iron'][i],neth=T['s_neth'][i],royal=T['s_royal'][i],seals=[[a,d[i]] for a,_,_,d in S],roy=[[a,T[k][i]] for _,a,k in MOVES],comma=l in('pt','es','de','fr')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     return f'''<!DOCTYPE html>
 <html lang="{HTML[l]}">
 <head>
@@ -52,14 +54,14 @@ def page(l):
 </head>
 <body>
 <nav class="top" aria-label="Steel Soul Combat"><div class="wrap top-in">
-<div class="menu"><a href="#build">{t("n_build")}</a><a href="#weapons">{t("n_arms")}</a><a href="#fists">{t("n_fist")}</a><a href="#benches">{t("n_bench")}</a><a href="#seals">{t("n_seal")}</a><a href="#royal">{t("n_royal")}</a><a href="#bosses">{t("n_boss")}</a><a href="#support">{t("n_sup")}</a></div>
+<div class="menu"><a href="#build">{t("n_build")}</a><a href="#weapons">{t("n_arms")}</a><a href="#fists">{t("n_fist")}</a><a href="#benches">{t("n_bench")}</a><a href="#seals">{t("n_seal")}</a><a href="#moves">{t("n_mv")}</a><a href="#royal">{t("n_royal")}</a><a href="#bosses">{t("n_boss")}</a><a href="#support">{t("n_sup")}</a></div>
 <span class="br-top">{FLAG}<span>{t("made")}</span></span>
 <label class="lang"><span class="sr">{t("lang")}</span><select id="langSel">{"".join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)}</select></label>
 </div></nav>
 <main id="top">
-<header class="capa"><div class="wrap"><h1><img src="{b}assets/logo.webp" width="900" height="582" alt="The Steel Soul Combat"></h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">{t("plan")}: Minecraft 1.20.1, 1.21.1, 26.2, 26.3, 26.4<br>Fabric, NeoForge, Forge</p>
+<header class="capa"><div class="wrap"><h1><img src="{b}assets/logo.webp" width="900" height="582" alt="The Steel Soul Combat"></h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">{t("first")}: Minecraft 1.21.1, NeoForge<br>{t("plan")}: 1.20.1, 26.2, 26.3, 26.4, Fabric, Forge</p>
 <div class="row"><a class="btn" href="#build">{t("b_t")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div></div></header>
-<div class="topo"><div class="wrap"><dl class="stats"><div><dt>32</dt><dd>{t("st_a")}</dd></div><div><dt>5</dt><dd>{t("st_b")}</dd></div><div><dt>22</dt><dd>{t("st_c")}</dd></div><div><dt>5</dt><dd>{t("st_d")}</dd></div></dl></div></div>
+<div class="topo"><div class="wrap"><dl class="stats"><div><dt>32</dt><dd>{t("st_a")}</dd></div><div><dt>5</dt><dd>{t("st_b")}</dd></div><div><dt>23</dt><dd>{t("st_c")}</dd></div><div><dt>5</dt><dd>{t("st_d")}</dd></div></dl></div></div>
 <section id="how" class="sec"><div class="wrap"><h2>{t("how")}</h2><ol class="steps">{lay}</ol></div></section>
 <section id="build" class="sec dark"><div class="wrap"><h2>{t("b_t")}</h2><p class="lead2">{t("b_d")}</p>
 <div class="forge"><div class="gui"><canvas id="big" class="cel" width="32" height="32" aria-hidden="true"></canvas><div class="pick"><label><span class="sr">{t("b_w")}</span><select id="arm"></select></label><button type="button" class="btn sm" id="rnd">{t("b_r")}</button></div><dl id="stats"></dl><p class="note" id="statNote"></p></div><div id="parts"></div></div></div></section>
@@ -71,9 +73,10 @@ def page(l):
 <h3 class="mt">{t("w_s")}</h3><div class="tabs">{tab}</div><div class="shot"><img id="shot" data-lang="{im}" src="{src("screen-espada-"+im)}" width="636" height="462" alt="{w("shortsword")}" loading="lazy"></div></div></section>
 <section id="seals" class="sec dark"><div class="wrap"><h2>{t("e_t")}</h2><p class="lead2">{t("e_d")}</p><ul class="seals">{seals}</ul>
 <h3 class="mt">{t("g_t")}</h3><p class="lead2">{t("g_d")}</p><ul class="steps els">{els}</ul></div></section>
-<section id="hud" class="sec"><div class="wrap"><h2>{t("h_t")}</h2><p class="lead2">{t("h_d")}</p><div class="huds"><img src="{src("hud-"+im)}" width="900" height="504" alt="HUD" loading="lazy"><div><img src="{src("wheel-"+im)}" width="720" height="570" alt="" loading="lazy"><p><kbd>B</kbd> {t("k_b")}</p><p><kbd>N</kbd> {t("k_n")}</p></div></div></div></section>
-<section id="royal" class="sec dark"><div class="wrap"><h2>{t("r_t")}</h2><p class="lead2">{t("r_d")} {t("r_v")}.</p>{view("arms",WE,0)}{roy}</div></section>
-<section id="bosses" class="sec"><div class="wrap"><h2>{t("q_t")}</h2><p class="lead2">{t("q_d")}</p>{view("boss",BO,1)}
+<section id="moves" class="sec"><div class="wrap"><h2>{t("mv_t")}</h2><p class="lead2">{t("mv_d")}</p>{mvs}</div></section>
+<section id="hud" class="sec dark"><div class="wrap"><h2>{t("h_t")}</h2><p class="lead2">{t("h_d")}</p><div class="huds"><img src="{src("hud-"+im)}" width="900" height="504" alt="HUD" loading="lazy"><div><img src="{src("wheel-"+im)}" width="720" height="570" alt="" loading="lazy"><p><kbd>B</kbd> {t("k_b")}</p><p><kbd>N</kbd> {t("k_n")}</p></div></div></div></section>
+<section id="royal" class="sec"><div class="wrap"><h2>{t("r_t")}</h2><p class="lead2">{t("r_d")} {t("r_v")}.</p>{view("arms",WE,0)}{roy}</div></section>
+<section id="bosses" class="sec dark"><div class="wrap"><h2>{t("q_t")}</h2><p class="lead2">{t("q_d")}</p>{view("boss",BO,1)}
 <figure class="cmp"><img src="{src("bosses-line")}" width="1623" height="405" alt="" loading="lazy"><figcaption class="note">{t("q_line")}</figcaption></figure></div></section>
 <section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
 <div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>

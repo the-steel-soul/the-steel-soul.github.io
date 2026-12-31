@@ -32,7 +32,7 @@ paint('iron');
 id('metal').onclick=function(e){var b=e.target.closest('button');if(b){var v=b.dataset.m;paint(v);id('metal').querySelector('[data-m="'+v+'"]').focus({preventScroll:true})}};
 id('fams').onclick=function(e){var b=e.target.closest('[data-go]');if(b){cur=b.dataset.go;build();id('build').scrollIntoView()}};
 $('[data-man]').forEach(function(c){draw(c,D.man[c.dataset.man],{H:'netherite',D:'diamond',C:'iron',S:'stick',W:'leather',F:'gold'})});
-$('[data-shot]').forEach(function(b){b.onclick=function(){$('[data-shot]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var s=id('shot');s.src=base+'assets/img/screen-'+b.dataset.shot+'-'+s.dataset.lang+'.png?v=2';s.alt=b.textContent}});
+$('[data-shot]').forEach(function(b){b.onclick=function(){$('[data-shot]').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});var s=id('shot');s.src=base+'assets/img/screen-'+b.dataset.shot+'-'+s.dataset.lang+'.png?v=3';s.alt=b.textContent}});
 function jump(){var e=location.hash&&id(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'instant'})}jump();addEventListener('load',function(){jump();if(document.fonts)document.fonts.ready.then(jump)});
 var l=id('langSel');l.onchange=function(){location.href=base+(l.value==='en'?'':l.value+'/')+location.hash};
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)$('.menu a').forEach(function(a){a.classList.toggle('on',a.hash==='#'+e.target.id)})})},{rootMargin:'-40% 0px -55%'});$('section[id]').forEach(function(s){io.observe(s)})}

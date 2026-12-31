@@ -22,7 +22,7 @@ window.Player=function(view){
   if(ROYAL[id]){var q=ROYAL[id],m=K.model(q[0],kit.mat);m.root.scale.setScalar(q[1]);if(id==='royal_axe')m.root.rotation.y=Math.PI;w.g.add(m.root);w.m=m;w.tip=q[2]*q[1];w.sc=q[1]}
   else if(id==='royal_shield_gauntlets'){var u=K.model('w_gaunt',kit.mat);u.root.scale.setScalar(.43);u.b.foreL.position.set(0,0,0);w.g.add(u.root);w.m=u;w.tip=6}
   else if(ARM[id]||id==='dual_tonfas'){var n=K.model(id,kit.mat);w.g.add(n.root);w.m=n;w.tip=id==='dual_katars'?14:id==='dual_tonfas'?12:4}
-  else if(id==='morning_star'){var h=K.model('ms_haft',kit.mat);w.g.add(h.root);w.m=h;w.tip=14}
+  else if(id==='morning_star'){var h=K.model('ms_haft',kit.mat);w.g.add(h.root);w.m=h;w.tip=19}
   else{var g=TWO[id]||(id==='short_spear'?.3:.16),nn=SPR[id].r.length;w.g.add(sprite(id,g,.85));w.tip=(1-g)*nn*1.414*.85}
   if(w.arm&&side==='R')w.g.scale.x=-1;return weapons[k]=w}
  function ch(a,c,t,def){var k=a.k[c],s=a.st[c]||def;if(!k)return s;var L=k.c||(k.c=k.map(function(q){return [q[0],q[1]||s||def||[0],q[2]]}));return key(t,L)}
@@ -46,7 +46,7 @@ window.Player=function(view){
   ['R','L'].forEach(function(s){var b=rig.bone('ha'+s),f=rig.bone('fo'+s),w=W[s],g=rig.grip(s==='R'?-1:1).applyQuaternion(b.q).add(b.p),d;if(w&&!w.arm){d=(s==='R'?rig.d:rig.d2).clone();if(s==='R')g=rig.G.clone();w.g.position.copy(me.root.worldToLocal(g.clone()));w.g.quaternion.copy(iq).multiply(s==='R'?rig.wq:rig.wq2);var sp=ch(a,'sp',t,null);if(sp&&s==='R')w.g.rotateY(num(sp)*D2)}else d=V(0,-1,0).applyQuaternion(f.q);
    hand[s]=me.root.worldToLocal(g.clone());dW[s]=d.clone().applyQuaternion(iq);AG[s].position.copy(V(0,4.4,0).applyQuaternion(f.q).add(f.p));AG[s].quaternion.copy(f.q);
    if(w)tipW[s]=[g.clone().addScaledVector(d,w.arm?w.tip*.1:w.tip*.42),g.clone().addScaledVector(d,w.tip+(w.arm?3:0))]});
-  if(a.chain){var hd=rig.G.clone().addScaledVector(rig.d,14),lag=dir(ch(a,'w',Math.max(0,t-.09),[0,30])),bd=lag.clone().multiplyScalar(a.chain).add(V(0,-4,0));bd.applyAxisAngle(UP,me.root.rotation.y);a.bp=hd.clone().add(bd);if(a.bp.y<4)a.bp.y=4;a.hd=hd;tipW.R=[hd,a.bp.clone()]}}
+  if(a.chain){var hd=rig.G.clone().addScaledVector(rig.d,19),lag=dir(ch(a,'w',Math.max(0,t-.09),[0,30])),bd=lag.clone().multiplyScalar(a.chain).add(V(0,-4,0));bd.applyAxisAngle(UP,me.root.rotation.y);a.bp=hd.clone().add(bd);if(a.bp.y<4)a.bp.y=4;a.hd=hd;tipW.R=[hd,a.bp.clone()]}}
  var now=null;rig.onTick=function(tt){if(!now)return;sync(now,Math.max(0,tt));past.push([tt,tipW.R[0]&&[tipW.R[0].clone(),tipW.R[1].clone()],tipW.L[0]&&[tipW.L[0].clone(),tipW.L[1].clone()]]);if(past.length>70)past.shift()};
  function then(t,s){var i=past.length-1;while(i>0&&past[i-1][0]>t)i--;var B=past[i],A=past[Math.max(0,i-1)],j=s==='R'?1:2,u=B[0]>A[0]?cl((t-A[0])/(B[0]-A[0])):1;return [A[j][0].clone().lerp(B[j][0],u),A[j][1].clone().lerp(B[j][1],u)]}
  function trail(a,t,col){while(trailG.children.length){trailG.children[0].geometry.dispose();trailG.remove(trailG.children[0])}
@@ -55,7 +55,7 @@ window.Player=function(view){
  function stars(t,x,y,z){if(t<0||t>1)return;for(var i=0;i<5;i++){var a=i*1.257+t*6;dot(x+Math.cos(a)*7,y,z+Math.sin(a)*7,'#ffe45c',.8)}}
  function shaft(o,p,d){o.root.position.set(p.x,p.y,p.z);o.root.quaternion.setFromUnitVectors(V(0,0,1),d.clone().normalize())}
  this.prepare=function(a){a.W={R:a.w&&a.w!=='striker_buckler'?weapon(a.w,'R'):a.off?weapon(a.off,'R'):null,L:PAIR[a.w]||a.w==='striker_buckler'?weapon(a.w,'L'):null};
-  if(!a.dum&&!a.foe&&!a.none&&!a.refl&&!a.shell&&(!a.arrow||a.cat==='arma')){var z=a.w==='morning_star'?40:Math.round((a.W.R?a.W.R.tip*(a.W.R.arm?.6:.86):8)+15);if(a.th.length&&!a.sw.length)z+=5;a.dum=[[0,z]]}
+  if(!a.dum&&!a.foe&&!a.none&&!a.refl&&!a.shell&&(!a.arrow||a.cat==='arma')){var z=a.w==='morning_star'?45:Math.round((a.W.R?a.W.R.tip*(a.W.R.arm?.6:.86):8)+15);if(a.th.length&&!a.sw.length)z+=5;a.dum=[[0,z]]}
   a.cam=a.cam||{d:a.far?300:a.ghost||a.foe||(a.dum&&a.dum.length>1)?235:185,cy:a.lift||a.p?24:20,cz:a.cz!==undefined?a.cz:16}};
  this.show=function(a){kit.hide();world.visible=true;if(!a.W)this.prepare(a);kit.lay(a.floor===undefined?3:a.floor,[3,3,a.far?7:5,0]);
   for(var k in weapons)if(weapons[k].g.parent)weapons[k].g.parent.remove(weapons[k].g);['R','L'].forEach(function(s){var w=a.W[s];if(!w)return;(w.arm?AG[s]:me.root).add(w.g)});rig.A=null;rig.sim=null;rig.w=a.W.R&&!a.W.R.arm?{}:null;rig.o.tip=[8,a.W.R?a.W.R.tip:0];a.gs=undefined};

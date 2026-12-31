@@ -3,7 +3,7 @@ Texts: tools/texts.py. Shared community texts: ../kit/community.json."""
 import html, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from texts import *
-V=15  # raise when images, css, js or data change
+V=16  # raise when images, css, js or data change
 SITE="https://the-steel-soul.github.io/steel-soul-combat/"
 com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
 for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]
@@ -36,10 +36,13 @@ def page(l):
         pw=html.escape(json.dumps({x[0]:x[4] for x in L_})) if boss else ''
         return f'<div class="view3" id="{i_}" data-lang="{l}" data-power="{pw}"><div class="tabs">{tb}</div><div class="v3"><canvas aria-label="3D" role="img"></canvas><div class="v3i">{inf}<div class="tabs modes">{md}</div>'+(f'<h4 class="nh">{t("q_new")}</h4><div class="tabs modes new3"></div><button type="button" class="btn alt sm snd" aria-pressed="false" data-p2="1">{t("q_p2")}</button> <button type="button" class="btn alt sm on snd" aria-pressed="true" data-sound="1">{t("q_sound")}</button>' if boss else '')+f'</div></div></div>'
     dodge=''.join(f'<tr><td>{w(k)}</td><td><strong>{v}%</strong></td></tr>' for k,v in(('knuckles',12),('dual_katars',12),('dual_tonfas',10),('combat_gauntlets',8)))
-    man='<canvas data-man="0" width="32" height="32"></canvas>'
+    dc=lambda v: str(v).replace('.',',') if l in('pt','es','de','fr') else str(v)
+    G3=('tower','kite','round'); SG=D['sg']
+    man=''.join(f'<button type="button" class="cel" data-pick="{k}"><canvas data-man="{k}" width="16" height="16"></canvas>{t("g_"+k)}</button>' for k in G3)
+    sgt='<table class="sgt"><thead><tr><td></td>'+''.join(f'<th scope="col">{t("g_"+k)}</th>' for k in G3)+'</tr></thead><tbody>'+''.join(f'<tr><th scope="row">{t(n)}</th>'+''.join(f'<td>{"+" if j==6 and SG[k][j]>0 else ""}{dc(SG[k][j])}{"%" if j>2 else ""}</td>' for k in G3)+'</tr>' for n,j in(('s_dmg',0),('s_spd',1),('s_blk',4),('s_dod',5),('s_wlk',6)))+'</tbody></table>'
     ELS=(('nenhum','mv_n'),('fogo','g1'),('gelo','g2'),('vento','g3'),('eco','g4'),('veneno','g5'),('vazio','g6'),('raio','g7'))
     mvs=f'''<div class="view3" id="moves3"><div class="tabs"><button type="button" class="btn alt sm" data-g="weapons">{t("n_arms")}</button><button type="button" class="btn alt sm" data-g="seals">{t("n_seal")}</button><button type="button" class="btn alt sm" data-g="royal">{t("n_royal")}</button></div><div class="v3"><canvas aria-label="3D" role="img"></canvas><div class="v3i"><div class="pick"><button type="button" class="btn alt sm" data-step="-1" aria-label="{t("mv_p")}">&lt;</button><label><span class="sr">{t("n_mv")}</span><select></select></label><button type="button" class="btn alt sm" data-step="1" aria-label="{t("mv_x")}">&gt;</button></div><h3></h3><p class="mvd"></p><div class="tabs modes els2">{"".join(f"""<button type="button" class="btn alt sm{" on" if n==0 else ""}" aria-pressed="{"true" if n==0 else "false"}" data-el="{e}">{t(k)}</button>""" for n,(e,k) in enumerate(ELS))}</div></div></div></div>'''
-    txt=json.dumps(dict(arms={k:v[i] for k,v in A.items()},mat={k:v[i] for k,v in MAT.items()},part={k:T['p_'+k][i] for k in'HDCSWF'},fam=[T['f_'+k][i] for k in('blade','axe','heavy','pole','fist','royal')],s=[T[k][i] for k in('s_dmg','s_spd','s_rch','s_pen')],iron=T['s_iron'][i],neth=T['s_neth'][i],royal=T['s_royal'][i],seals=[[a,d[i]] for a,_,_,d in S],roy=[[a,T[k][i]] for _,a,k in MOVES],comma=l in('pt','es','de','fr')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+    txt=json.dumps(dict(arms={k:v[i] for k,v in A.items()},mat={k:v[i] for k,v in MAT.items()},part={k:T['p_'+k][i] for k in'HDCSWF'},fam=[T['f_'+k][i] for k in('blade','axe','heavy','pole','fist','royal')],s=[T[k][i] for k in('s_dmg','s_spd','s_rch','s_pen','s_blk','s_dod','s_wlk')],sty=dict(t=T['g_t0'][i],tower=T['g_tower'][i],kite=T['g_kite'][i],round=T['g_round'][i]),iron=T['s_iron'][i],royal=T['s_royal'][i],seals=[[a,d[i]] for a,_,_,d in S],roy=[[a,T[k][i]] for _,a,k in MOVES],comma=l in('pt','es','de','fr')),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
     return f'''<!DOCTYPE html>
 <html lang="{HTML[l]}">
 <head>
@@ -65,13 +68,13 @@ def page(l):
 <div class="topo"><div class="wrap"><dl class="stats"><div><dt>32</dt><dd>{t("st_a")}</dd></div><div><dt>5</dt><dd>{t("st_b")}</dd></div><div><dt>23</dt><dd>{t("st_c")}</dd></div><div><dt>5</dt><dd>{t("st_d")}</dd></div></dl></div></div>
 <section id="how" class="sec"><div class="wrap"><h2>{t("how")}</h2><ol class="steps">{lay}</ol></div></section>
 <section id="build" class="sec dark"><div class="wrap"><h2>{t("b_t")}</h2><p class="lead2">{t("b_d")}</p>
-<div class="forge"><div class="gui"><canvas id="big" class="cel" width="32" height="32" aria-hidden="true"></canvas><div class="pick"><label><span class="sr">{t("b_w")}</span><select id="arm"></select></label><button type="button" class="btn sm" id="rnd">{t("b_r")}</button></div><dl id="stats"></dl><p class="note" id="statNote"></p></div><div id="parts"></div></div></div></section>
+<div class="forge"><div class="gui"><canvas id="big" class="cel" width="16" height="16" aria-hidden="true"></canvas><div id="hand"><span>{t("in_hand")}</span><canvas id="held" aria-hidden="true"></canvas></div><div class="pick"><label><span class="sr">{t("b_w")}</span><select id="arm"></select></label><button type="button" class="btn sm" id="rnd">{t("b_r")}</button></div><dl id="stats"></dl><p class="note" id="statNote"></p></div><div id="parts"></div></div></div></section>
 <section id="weapons" class="sec"><div class="wrap"><h2>{t("a_t")}</h2><p class="lead2">{t("a_d")}</p><div class="mats" id="metal"></div><div id="fams"></div><figure class="cmp"><img src="{src("compare")}" width="928" height="236" alt="" loading="lazy"><figcaption class="note">{t("a_c")}</figcaption></figure></div></section>
 <section id="fists" class="sec dark"><div class="wrap"><h2>{t("z_t")}</h2><p class="lead2">{t("z_d")}</p><div class="two">
-<div class="card"><h3>{t("z_s")}</h3><div class="man">{man}</div><p>{t("z_sd")}</p></div>
+<div class="card"><h3>{t("z_s")}</h3><div class="man">{man}</div><p>{t("z_sd")}</p>{sgt}<p class="note">{t("z_sn")}</p></div>
 <div class="card"><h3>{t("z_h")}</h3><table class="dodge"><tbody>{dodge}</tbody></table><p class="note">{t("z_n")}</p><h4>{t("z_b")}</h4><p>{t("z_bd")}</p></div></div></div></section>
 <section id="benches" class="sec"><div class="wrap"><h2>{t("w_t")}</h2><p class="lead2">{t("w_d")}</p><div class="bens">{bens}</div>
-<h3 class="mt">{t("w_s")}</h3><div class="tabs">{tab}</div><div class="shot"><img id="shot" data-lang="{im}" src="{src("screen-espada-"+im)}" width="636" height="462" alt="{w("shortsword")}" loading="lazy"></div></div></section>
+<h3 class="mt">{t("w_s")}</h3><div class="tabs">{tab}</div><div class="shot"><img id="shot" data-lang="{im}" src="{src("screen-espada-"+im)}" width="648" height="492" alt="{w("longsword")}" loading="lazy"></div></div></section>
 <section id="seals" class="sec dark"><div class="wrap"><h2>{t("e_t")}</h2><p class="lead2">{t("e_d")}</p><ul class="seals">{seals}</ul>
 <h3 class="mt">{t("g_t")}</h3><p class="lead2">{t("g_d")}</p><ul class="steps els">{els}</ul></div></section>
 <section id="moves" class="sec"><div class="wrap"><h2>{t("mv_t")}</h2><p class="lead2">{t("mv_d")}</p>{mvs}</div></section>

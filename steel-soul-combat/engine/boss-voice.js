@@ -12,7 +12,7 @@ var BossVoice=window.BossVoice={base:'',on:true,
  // index of the line on screen
  line:function(n,A,t){var r=-1;(A.say||[]).forEach(function(s){if(t>=s[0]-.05&&t<s[0]+VOZ[n][s[1]].length/20+.15)r=s[1]});return r}};
 // lines outside the intro
-[['sentinel',1.0,.5],['viking',1.0,.4],['drowned',1.0,.3],['brute',2.1,.3],['ender',.95,.3]].forEach(function(q){ANI[q[0]].phase.say=[[q[1],4]];ANI[q[0]].death.say=[[q[2],5]]});
+[['sentinel',1.0,.5],['viking',1.0,.4],['drowned',1.0,.3],['brute',2.1,.3],['ender',.95,.3]].forEach(function(q){ANI[q[0]].phase.say=[[q[0]==='brute'?3.45:q[1],4]];ANI[q[0]].death.say=[[q[2],5]]});
 })();
 // captions, title card and cinema bars over a canvas
 (function(){

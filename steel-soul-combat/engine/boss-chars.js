@@ -119,7 +119,23 @@ Bod.make.brute=function(){var S=S0({H:48,hip:18,knee:10,ank:3,pel:20,abd:23.5,ch
  b.cube('upL',[9,29,-5.6,10.4,3,11.2],rim('ouro',ne),{});b.cloth({bone:'pel',seg:4,len:14,stiff:.05,rad:1,grav:1.5,damp:.88,cols:[[-3.6,20,5.8,0,-1,.05],[3.6,20,5.8,0,-1,.05]],w:8,paint:function(q){return rag(q,.72)?null:q.i===0||q.i===7?R.ouro[2]:ton('carm',2+q.n)}});b.cloth({bone:'pel',seg:4,len:15,stiff:.05,rad:1,grav:1.5,damp:.88,cols:[[-6,20,-5.8,0,-1,-.05],[6,20,-5.8,0,-1,-.05]],w:12,paint:function(q){return rag(q,.7)?null:q.i===0||q.i===11?R.ouro[2]:ton('carm',1.8+q.n)}});
  both(function(l,s){b.cube('thi'+l,[s>0?6:-10.4,12.4,-4.6,4.4,8,9.2],rim('ouro',ne),{rot:[0,0,s*10]});b.cube('shi'+l,[s*4.8-3.5,8,3.6,7,5,2.4],rim('ouro',ne),{rot:[-8,0,0]});horn(b,'shi'+l,[s*4.8,11,5.6],2,2,1.8,[70,0,0],[-14,0,0],function(q,u){return ton('ossv',2+u+q.n*.6)});
   horn(b,'jaw',[s*4.8,42.6,7.4],2,1.7,1.9,[14,0,s*-10],[-6,0,s*4],function(q,u){return ton('osso',2.6+u+q.n*.5)})});
- return {S:S,b:b,breath:2.2,att:[{on:'foR',model:'w_gaunt',s:.68,mir:1,p:[-1.4,-7,0],r:[0,0,0],strip:1,fan:1},{on:'foL',model:'w_gaunt',s:.68,p:[1.4,-7,0],r:[0,0,0],strip:1,fan:1}]}};
+ // golden arena helmet: hangs on the back until the second half, then goes on the head. Tusks, snout and jaw stay out
+ b.bone('helm',null,0,38,0);var go=function(q,v){return ton('ouro',1.55+(v||0)*.8+q.n*.55)},ED=R.ouro[3],DK=R.ouro[0],gr=function(q){return q.i===0||q.j===0||q.i===q.W-1||q.j===q.H-1?ED:go(q,-.2)},dots=function(q,f){return q.f==='f'||q.f==='b'?(q.j===0||q.i===0||q.i===q.W-1?ED:(q.i+q.j)%2===0?DK:go(q,-.2)):go(q,-.6)};
+ // dome in three steps, ribs from front to back
+ b.cube('helm',[-6.8,46.6,-5.4,13.6,3.4,12.8],function(q){return (q.f==='f'||q.f==='b')&&(q.i===3||q.i===10)?R.ouro[1]:q.j===2?R.ouro[1]:go(q)},{inf:.05});
+ b.cube('helm',[-6,50,-4.6,12,2,11.2],function(q){return go(q,.2)});b.cube('helm',[-4.4,52,-3.4,8.8,1.4,8.8],function(q){return go(q,.5)});
+ b.cube('helm',[-7.8,45.8,-6.4,15.6,1,15.6],function(q){return q.f==='t'&&(q.i===0||q.i===q.W-1||q.j===0||q.j===q.H-1)||q.f!=='t'&&q.f!=='d'?ED:q.f==='d'?DK:go(q,-.5)});
+ // neck guard and side plates, down to the jaw
+ b.cube('helm',[-7,39.4,-5.8,14,6.6,1.4],function(q){return q.j===5||q.j===2?R.ouro[1]:go(q,-.4)});
+ both(function(l,s){b.cube('helm',[s>0?6.2:-7.6,39.6,-4.6,1.4,6.4,11.4],function(q){if(q.f==='l'||q.f==='r'){if(q.j===0||q.i===0||q.i===q.W-1||q.j===q.H-1)return ED;return q.j===3&&q.i%2===0?DK:go(q,-.1)}return go(q,-.4)});
+  b.cube('helm',[s>0?5:-7.2,39.6,6.3,2.2,4.6,1],dots)});
+ // visor: slits for the eyes, bars between them
+ b.cube('helm',[-7.2,43.8,6.7,14.4,2.6,1],function(q){if(q.f!=='f'&&q.f!=='b')return go(q,-.5);if(q.j===1&&(q.i>1&&q.i<5||q.i>8&&q.i<12))return null;return q.j===0?R.ouro[2]:q.j===2?ED:go(q,-.6)});
+ b.cube('helm',[-1.2,43.4,7.3,2.4,6.4,1],function(q){return q.f==='f'&&q.i===0?ED:go(q,.3)});
+ // crest: a tall fin of red mane on a gold rail
+ b.cube('helm',[-1.4,52.6,-6,2.8,1.8,14.4],function(q){return q.j===0?ED:q.i%3===1?DK:go(q,-.4)});
+ b.cube('helm',[-1,54.4,-7.6,2,4.2,16.6],function(q){if((q.f==='l'||q.f==='r')&&q.j===0&&H(q.i>>1,3,q.sd)>.55)return null;return ton('carm',2.2+q.n-(q.i%3===0?.9:0)+(q.j<2?.7:0))});b.cube('helm',[-1,44.4,-9.4,2,11.4,2.6],function(q){if(q.j>8&&q.i%2)return null;return ton('carm',1.8+q.n-(q.j%3===0?.6:0))});
+ return {S:S,b:b,helm:1,breath:2.2,att:[{on:'foR',model:'w_gaunt',s:.68,mir:1,p:[-1.4,-7,0],r:[0,0,0],strip:1,fan:1},{on:'foL',model:'w_gaunt',s:.68,p:[1.4,-7,0],r:[0,0,0],strip:1,fan:1}]}};
 // ------------------------------------------------------------------ Elder Enderman, long coat. 4 blocks
 Bod.make.ender=function(){var S=S0({H:65,hip:34,knee:18,ank:2.5,pel:35,abd:39,che:44,nek:54,hed:55,sh:52,shW:8.5,el:38,wr:24,hipW:3,foot:6,hs:1.3,hz:.6,nz:.4});S.col={t:2.8,s:2.6,h:4.2,c:7.4,d:4.8,n:2.4};var b=A.frame(S),pr=function(q,v){return ton('ender',2+(v||0)+q.n)},mt=function(q,v){return ton('manto',2.2+(v||0)+q.n)},g=function(q){return ton('our',2.4+q.n)},K=R.ender;
  both(function(l,s){var x=s*S.hipW;b.limb([['thi'+l,35,18],['shi'+l,18,2.5]],x,0,4,4,pr);b.cube('ft'+l,[x-2,0,-2,4,3,4],pr,{inf:.05});b.cube('to'+l,[x-2,0,2,4,2,3],function(q){return q.f==='f'&&q.i%2?K[0]:pr(q)},{inf:.05})});

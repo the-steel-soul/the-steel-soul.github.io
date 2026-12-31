@@ -140,6 +140,7 @@ disc=["Not an official Minecraft product. Not approved by or associated with Moj
  q_a2=['Attack 2','Ataque 2','Ataque 2','攻击 2','Angriff 2','Attaque 2','攻撃2','हमला 2'],
  q_hunt=['Hunt','Caçada','Cacería','追猎','Jagd','Traque','追跡','शिकार'],
  q_huntp=['Hunt vs. ender pearl','Caçada contra pérola','Cacería contra perla','追猎对抗末影珍珠','Jagd gegen Enderperle','Traque contre perle','追跡 対 エンダーパール','शिकार बनाम एंडर पर्ल'],
+ q_p2=['Phase two','Fase 2','Fase 2','第二阶段','Phase zwei','Phase 2','第二段階','दूसरा चरण'],
  q_intro=['Watch the intro','Ver a abertura','Ver la introducción','观看登场','Auftritt ansehen',"Voir l'entrée",'登場シーンを見る','शुरुआत देखें'],
  q_new=['Moves and phase two','Golpes e segunda fase','Golpes y segunda fase','招式与第二阶段','Angriffe und zweite Phase','Coups et deuxième phase','技と第二段階','वार और दूसरा चरण'],
  q_sound=['Sound','Som','Sonido','声音','Ton','Son','音','आवाज़'],

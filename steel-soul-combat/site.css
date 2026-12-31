@@ -49,3 +49,7 @@
 /* move viewer */
 #moves3 .pick{margin:0 0 14px}#moves3 .v3i h3{margin-bottom:8px}#moves3 .v3{align-items:start}#moves3 [data-step]{min-width:48px}.v3i [hidden]{display:none}
 .bbar{text-align:center;margin:0 0 18px}.bbar h3{margin:0 0 4px}.v3 .bbar canvas{display:block;width:100%;height:auto;max-width:560px;margin:0 auto;aspect-ratio:232/31;background:none;border:0;cursor:default;touch-action:auto;image-rendering:auto}.btt{margin:4px 0 8px;font:400 24px/1 var(--px)}.bbar label{display:flex;gap:12px;align-items:center;max-width:560px;margin:0 auto}.bbar input{flex:1;min-width:0;height:44px;accent-color:#ffd460}.bbar output{min-width:92px;text-align:right}.bbar .note{margin:0}
+
+.v3>.bvw{border:3px solid #000}.v3>.bvw>canvas{border:0}.nh{margin:20px 0 -8px;font-size:22px}.snd{margin-top:16px}
+.modes [data-mode=intro]{background:#e0a92e;color:#231703;border-color:#ffe28a #7d560c #7d560c #ffe28a}
+.snd.on{background:#ffd460;color:#2a1d02;border-color:#fff0b8 #8a6410 #8a6410 #fff0b8}

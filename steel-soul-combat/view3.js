@@ -9,8 +9,10 @@ function load(){return loading||(loading=PARTS.reduce(function(p,u){return p.the
 function $$(el,q){return [].slice.call(el.querySelectorAll(q))}
 function press(l,on){l.forEach(function(b){var s=on(b);b.classList.toggle('on',s);b.setAttribute('aria-pressed',s)})}
 // shared stage: size, drag, keys, loop only while visible
+// no 3D in this browser: the moves have no still picture here, so the whole section leaves
+function off(el){el.classList.add('no3d');if(el.id==='moves3'){el.closest('section').hidden=true;$$(document,'nav a[href="#moves"]').forEach(function(a){a.hidden=true})}}
 function stage(el,o){var cv=el.querySelector('canvas'),s={yaw:-.5,held:null,ready:false,on:false,t:0,play:!still},last=0;
- try{s.v=new BossView(cv,base+'assets/img/',function(){s.ready=true;s.frame()})}catch(e){el.classList.add('no3d');return null}
+ try{s.v=new BossView(cv,base+'assets/img/',function(){s.ready=true;s.frame()})}catch(e){off(el);return null}
  s.frame=function(){if(s.ready)o.draw(s)};
  function size(){var r=cv.getBoundingClientRect(),q=Math.min(2,window.devicePixelRatio||1);s.v.size(Math.round(r.width*q),Math.round(r.height*q));s.frame()}
  function loop(now){if(!s.on)return;var d=Math.min(.05,(now-last)/1000);last=now;if(s.play){s.t+=d;if(o.tick)o.tick(s,d)}s.frame();requestAnimationFrame(loop)}
@@ -32,5 +34,5 @@ function moves(el){var P,a,g='seals',ch='nenhum',sel=el.querySelector('select'),
  el.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.g)group(b.dataset.g);else if(b.dataset.el){ch=b.dataset.el;press($$(el,'[data-el]'),function(q){return q===b});s.frame()}else if(b.dataset.step)show((+sel.value+ +b.dataset.step+L[g].length)%L[g].length)});
  sel.onchange=function(){show(+sel.value)};group('seals');s.group=group;s.show=show;s.run()}
 if(!('IntersectionObserver' in window))return;
-boxes.forEach(function(el){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load().then(function(){({arms:arms,boss:bosses,moves3:moves})[el.id](el)}).catch(function(e){el.classList.add('no3d');console.error(e)})}},{rootMargin:'700px 0px'});io.observe(el)})
+boxes.forEach(function(el){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load().then(function(){({arms:arms,boss:bosses,moves3:moves})[el.id](el)}).catch(function(e){off(el);console.error(e)})}},{rootMargin:'700px 0px'});io.observe(el)})
 })();

@@ -3,7 +3,7 @@ Texts: tools/texts.py. Shared community texts: ../kit/community.json."""
 import html, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from texts import *
-V=13  # raise when images, css, js or data change
+V=14  # raise when images, css, js or data change
 SITE="https://the-steel-soul.github.io/steel-soul-combat/"
 com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
 for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]

@@ -53,3 +53,4 @@
 .v3>.bvw{border:3px solid #000}.v3>.bvw>canvas{border:0}.nh{margin:20px 0 -8px;font-size:22px}.snd{margin-top:16px}
 .modes [data-mode=intro]{background:#e0a92e;color:#231703;border-color:#ffe28a #7d560c #7d560c #ffe28a}
 .snd.on{background:#ffd460;color:#2a1d02;border-color:#fff0b8 #8a6410 #8a6410 #fff0b8}
+.no3d .nh,.no3d .snd{display:none}

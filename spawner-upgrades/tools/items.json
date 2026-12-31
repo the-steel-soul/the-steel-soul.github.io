@@ -12,7 +12,8 @@
   "item.minecraft.lapis_lazuli": "Lapis Lazuli",
   "item.minecraft.nether_star": "Nether Star",
   "item.minecraft.redstone": "Redstone Dust",
-  "item.minecraft.resin_brick": "Resin Brick"
+  "item.minecraft.resin_brick": "Resin Brick",
+  "block.minecraft.diamond_block": "Block of Diamond"
  },
  "pt": {
   "block.minecraft.lever": "Alavanca",
@@ -27,7 +28,8 @@
   "item.minecraft.lapis_lazuli": "Lápis-Lazúli",
   "item.minecraft.nether_star": "Estrela do Nether",
   "item.minecraft.redstone": "Pó de Redstone",
-  "item.minecraft.resin_brick": "Tijolo de Resina"
+  "item.minecraft.resin_brick": "Tijolo de Resina",
+  "block.minecraft.diamond_block": "Bloco de Diamante"
  },
  "es": {
   "block.minecraft.lever": "Palanca",
@@ -42,7 +44,8 @@
   "item.minecraft.lapis_lazuli": "Lapislázuli",
   "item.minecraft.nether_star": "Estrella del Nether",
   "item.minecraft.redstone": "Polvo de redstone",
-  "item.minecraft.resin_brick": "Ladrillo de resina"
+  "item.minecraft.resin_brick": "Ladrillo de resina",
+  "block.minecraft.diamond_block": "Bloque de diamante"
  },
  "zh": {
   "block.minecraft.lever": "拉杆",
@@ -57,7 +60,8 @@
   "item.minecraft.lapis_lazuli": "青金石",
   "item.minecraft.nether_star": "下界之星",
   "item.minecraft.redstone": "红石粉",
-  "item.minecraft.resin_brick": "树脂砖"
+  "item.minecraft.resin_brick": "树脂砖",
+  "block.minecraft.diamond_block": "钻石块"
  },
  "de": {
   "block.minecraft.lever": "Hebel",
@@ -72,7 +76,8 @@
   "item.minecraft.lapis_lazuli": "Lapislazuli",
   "item.minecraft.nether_star": "Netherstern",
   "item.minecraft.redstone": "Redstone-Staub",
-  "item.minecraft.resin_brick": "Harzziegel"
+  "item.minecraft.resin_brick": "Harzziegel",
+  "block.minecraft.diamond_block": "Diamantblock"
  },
  "fr": {
   "block.minecraft.lever": "Levier",
@@ -87,7 +92,8 @@
   "item.minecraft.lapis_lazuli": "Lapis-lazuli",
   "item.minecraft.nether_star": "Étoile du Nether",
   "item.minecraft.redstone": "Poudre de redstone",
-  "item.minecraft.resin_brick": "Brique de résine"
+  "item.minecraft.resin_brick": "Brique de résine",
+  "block.minecraft.diamond_block": "Bloc de diamant"
  },
  "ja": {
   "block.minecraft.lever": "レバー",
@@ -102,7 +108,8 @@
   "item.minecraft.lapis_lazuli": "ラピスラズリ",
   "item.minecraft.nether_star": "ネザースター",
   "item.minecraft.redstone": "レッドストーンダスト",
-  "item.minecraft.resin_brick": "樹脂レンガ"
+  "item.minecraft.resin_brick": "樹脂レンガ",
+  "block.minecraft.diamond_block": "ダイヤモンドブロック"
  },
  "hi": {
   "block.minecraft.lever": "उत्तोलक",
@@ -117,6 +124,7 @@
   "item.minecraft.lapis_lazuli": "लापीस लाजुली",
   "item.minecraft.nether_star": "नेदर सितारा",
   "item.minecraft.redstone": "रेडस्टोन का चूरा",
-  "item.minecraft.resin_brick": "राल ईंट"
+  "item.minecraft.resin_brick": "राल ईंट",
+  "block.minecraft.diamond_block": "हीरे का ब्लॉक"
  }
 }

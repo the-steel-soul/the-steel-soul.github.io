@@ -3,7 +3,7 @@ Texts: tools/texts.py. Item names: tools/items.json (official Minecraft names). 
 import html, json, os, sys
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0,os.path.join(ROOT,'tools'))
 from texts import *
-SITE="https://the-steel-soul.github.io/spawner-tweaks/"
+SITE="https://the-steel-soul.github.io/spawner-upgrades/"
 com=json.load(open(os.path.join(ROOT,'..','kit','community.json'),encoding='utf-8'))
 for k,c in dict(com_title='community_title',com_text='community_text',made='made_by_a_brazilian',com_patreon='support_patreon',com_discord='discord_soon',com_all='all_mods').items(): T[k]=[com[c][l] for l in L]
 items=json.load(open(os.path.join(ROOT,'tools','items.json'),encoding='utf-8'))
@@ -28,32 +28,32 @@ def page(l):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{t("title")}</title>
 <meta name="description" content="{t("desc")}">
-<meta property="og:title" content="Spawner Tweaks"><meta property="og:description" content="{t("lead")}"><meta property="og:image" content="{SITE}assets/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Spawner Upgrades"><meta property="og:description" content="{t("lead")}"><meta property="og:image" content="{SITE}assets/og.jpg"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="{b}assets/favicon.png"><link rel="canonical" href="{url}">{alt}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jersey+10&family=Rubik:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{b}style.css"><link rel="stylesheet" href="{b}site.css?v=7">
+<link rel="stylesheet" href="{b}style.css"><link rel="stylesheet" href="{b}site.css?v=8">
 <script src="https://the-steel-soul.github.io/kit/more.js" defer></script>
 </head>
 <body>
-<nav class="top" aria-label="Spawner Tweaks"><div class="wrap top-in">
+<nav class="top" aria-label="Spawner Upgrades"><div class="wrap top-in">
 <div class="menu"><a href="#how">{t("n_how")}</a><a href="#upgrades">{t("n_up")}</a><a href="#screens">{t("n_scr")}</a><a href="#support">{t("n_sup")}</a></div>
 <span class="br-top">{FLAG}<span>{t("made")}</span></span>
 <label class="lang"><span class="sr">{t("lang")}</span><select id="langSel">{"".join(f'<option value="{x}"{" selected" if x==l else ""}>{NAME[x]}</option>' for x in L)}</select></label>
 </div></nav>
 <main id="top">
-<header class="capa"><div class="wrap"><h1>Spawner Tweaks</h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">Minecraft 1.20.1, 1.21.1, 26.2, 26.3, 26.4<br>Fabric, NeoForge, Forge</p>
+<header class="capa"><div class="wrap"><h1>Spawner Upgrades</h1><p class="sub">{t("lead")}</p><p><span class="dev">{t("dev")}</span></p><p class="ver">Minecraft 1.20.1, 1.21.1, 26.2, 26.3, 26.4<br>Fabric, NeoForge, Forge</p>
 <div class="row"><a class="btn" href="#upgrades">{t("n_up")}</a><a class="btn alt" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a></div>
 <div class="cage" aria-hidden="true"><img src="{b}assets/img/spawner-big.png" alt="">{fl}</div></div></header>
 <div class="topo"><div class="wrap"><dl class="stats"><div><dt>14</dt><dd>{t("st_up")}</dd></div><div><dt>0</dt><dd>{t("st_new")}</dd></div></dl></div></div>
 <section id="how" class="sec"><div class="wrap"><h2>{t("n_how")}</h2><ol class="steps">{steps}</ol></div></section>
 <section id="upgrades" class="sec dark"><div class="wrap"><h2>{t("n_up")}</h2><p class="lead2">{t("up_d")}</p><div class="ups">{ups}</div></div></section>
-<section id="screens" class="sec"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png?v=7" width="1280" height="800" alt="Speed" loading="lazy"></div></div></section>
+<section id="screens" class="sec"><div class="wrap"><h2>{t("n_scr")}</h2><p class="lead2">{t("scr_d")}</p><div class="tabs">{tabs}</div><div class="shot"><img id="shot" src="{b}assets/img/screen-spawning.png?v=8" width="1280" height="800" alt="Speed" loading="lazy"></div></div></section>
 <section id="support" class="sec community"><div class="wrap com-in"><p class="br">{FLAG}<span>{t("made")}</span></p><h2>{t("com_title")}</h2><p class="lead2">{t("com_text")}</p>
 <div class="row center"><a class="btn gold" href="{PAT}" target="_blank" rel="noopener">{t("com_patreon")}</a><span class="btn alt disabled" aria-disabled="true">{t("com_discord")}</span><a class="btn alt" href="{HOME}{'' if l=='en' else l+'/'}">{t("com_all")}</a></div></div></section>
 </main>
 <footer><div class="wrap"><p class="br">{FLAG}<span>{t("foot")}</span></p><small>{t("disc")}</small></div></footer>
-<script>window.SITE_BASE='{b}'</script><script src="{b}app.js?v=7"></script>
+<script>window.SITE_BASE='{b}'</script><script src="{b}app.js?v=8"></script>
 </body>
 </html>
 '''

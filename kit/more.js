@@ -28,7 +28,7 @@ var S={
 'the-vanilla-tweaks':['spawner-upgrades','ender-compass-waystones','inventory-remember','craftpedia'],
 'spawner-upgrades':['the-vanilla-tweaks','inventory-remember','craftpedia','potion-belt'],
 'craftpedia':['inventory-remember','potion-belt','the-vanilla-tweaks','create-elixir-gear'],
-'mega-shields':['steel-soul-archery','potion-belt','explorers-belt','inventory-remember'],
+'mega-shields':['steel-soul-archery','potion-belt','explorers-belt','inventory-remember','craftpedia'],
 'steel-soul-archery':['steel-soul-combat','mega-shields','potion-belt','explorers-belt'],
 'steel-soul-combat':['steel-soul-archery','mega-shields','potion-belt','inventory-remember'],
 'create-elixir-gear':['potion-belt','craftpedia','explorers-belt','inventory-remember'],

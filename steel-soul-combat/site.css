@@ -56,3 +56,4 @@
 .modes [data-mode=intro]{background:#e0a92e;color:#231703;border-color:#ffe28a #7d560c #7d560c #ffe28a}
 .snd.on{background:#ffd460;color:#2a1d02;border-color:#fff0b8 #8a6410 #8a6410 #fff0b8}
 .no3d .nh,.no3d .snd{display:none}
+.p2t{border-left:3px solid #ffd460;padding-left:12px}

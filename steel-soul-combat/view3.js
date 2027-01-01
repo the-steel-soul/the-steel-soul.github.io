@@ -1,6 +1,6 @@
 // 3D viewers: bosses, Royal weapons and every player move. Loads the engine only when one of them gets close to the screen.
 (function(){
-var base=window.SITE_BASE||'',X=window.TX,V='?v=17',boxes=[].slice.call(document.querySelectorAll('.view3')),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,loading=null;
+var base=window.SITE_BASE||'',X=window.TX,V='?v=18',boxes=[].slice.call(document.querySelectorAll('.view3')),still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches,loading=null;
 // boss camera: distance, height; loose weapons the same
 var CAM={sentinel:[355,45],viking:[238,31],drowned:[215,29],brute:[215,26],ender:[310,39],w_sword:[200,26],w_axe:[165,15],w_spear:[205,16],w_gaunt:[118,-13],w_mace:[212,9]},YAW={w_gaunt:1.2};
 var PARTS=['vendor/three.min.js','engine/bosses.js','engine/sprites.js','engine/boss-fx.js','engine/boss-view.js','engine/boss-body.js','engine/boss-rig.js','engine/boss-chars.js','engine/boss-anim.js','engine/boss-moves.js','engine/boss-extra.js','engine/boss-voz.js','engine/boss-intro.js','engine/boss-fase2.js','engine/boss-falas.js','engine/boss-voice.js','engine/anims.js','engine/gauntlets.js','engine/player.js'];

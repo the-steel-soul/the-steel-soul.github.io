@@ -18,9 +18,10 @@ window.Player=function(view){
  var foeSword=sprite('shortsword',.16,.85);foe.b.armR.add(foeSword);foeSword.position.set(0,-9,0);foeSword.rotation.x=Math.PI/2;foe.b.armL.add(shield.root);shield.root.position.set(2,-8,4);
  var items={};function item(id,s){var k=id+s;if(!items[k]){items[k]=flat(id,s);world.add(items[k])}return items[k]}
  var trailG=new T.Group();world.add(trailG);var TM=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,transparent:true,opacity:.82,depthWrite:false});
- function weapon(id,side){var k=id+side;if(weapons[k])return weapons[k];var w={id:id,g:new T.Group(),arm:!!ARM[id],tip:20};
+ this.sty='kite';var self=this;function weapon(id,side){var k=id+(id==='shield_gauntlets'?self.sty:'')+side;if(weapons[k])return weapons[k];var w={id:id,g:new T.Group(),arm:!!ARM[id],tip:20};
   if(ROYAL[id]){var q=ROYAL[id],m=K.model(q[0],kit.mat);m.root.scale.setScalar(q[1]);if(id==='royal_axe')m.root.rotation.y=Math.PI;w.g.add(m.root);w.m=m;w.tip=q[2]*q[1];w.sc=q[1]}
   else if(id==='royal_shield_gauntlets'){var u=K.model('w_gaunt',kit.mat);u.root.scale.setScalar(.43);u.b.foreL.position.set(0,0,0);w.g.add(u.root);w.m=u;w.tip=6}
+  else if(id==='shield_gauntlets'){var sg=Gauntlet3D(self.sty);w.g.add(sg.g);w.tip=sg.tip}
   else if(ARM[id]||id==='dual_tonfas'){var n=K.model(id,kit.mat);w.g.add(n.root);w.m=n;w.tip=id==='dual_katars'?14:id==='dual_tonfas'?12:4}
   else if(id==='morning_star'){var h=K.model('ms_haft',kit.mat);w.g.add(h.root);w.m=h;w.tip=19}
   else{var g=TWO[id]||(id==='short_spear'?.3:.16),nn=SPR[id].r.length;w.g.add(sprite(id,g,.85));w.tip=(1-g)*nn*1.414*.85}
